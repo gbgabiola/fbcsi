@@ -95,6 +95,7 @@ test("protects admin access, enforces the configured challenge, and clears sessi
   ], {
     env: {
       ...process.env,
+      AUTH_PROVIDER: "supabase",
       SUPABASE_URL: authUrl,
       SUPABASE_PUBLISHABLE_KEY: "test-publishable-key",
       TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
