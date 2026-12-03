@@ -1,53 +1,59 @@
 name: Release
-
 on:
   push:
-    tags: ["v*"]
-
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
-
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-main
   cancel-in-progress: false
-
 jobs:
-  publish:
+  verify-main:
+    uses: ./.github/workflows/checks.yml
+  prepare:
+    needs: verify-main
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     permissions:
       contents: write
+      pull-requests: write
+      issues: write
+    outputs:
+      candidate: ${{ steps.candidate.outputs.sha }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: googleapis/release-please-action@8b8fd2cc23b2e18957157a9d923d75aa0c6f6ad5 # v4
         with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v5
-        with:
-          node-version: "24"
-          cache: npm
-      - name: Validate release version and source
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          node --input-type=module -e '
-            import fs from "node:fs";
-            const version = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
-            if (!/^\d+\.\d+\.\d+$/.test(version) || process.env.RELEASE_TAG !== "v" + version) {
-              throw new Error("Release tag must match the stable package.json version");
-            }
-          '
-          git merge-base --is-ancestor HEAD origin/main
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm test
-      - name: Publish GitHub release
+          token: ${{ github.token }}
+      - name: Find the pending release candidate
+        id: candidate
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            echo "Release already published"
-          else
-            gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --generate-notes
-          fi
+          sha=$(gh pr list --base main --state open --label "autorelease: pending" --json headRefName,headRefOid --jq '[.[] | select(.headRefName | startswith("release-please--branches--main"))][0].headRefOid // ""')
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+  verify-candidate:
+    needs: prepare
+    if: needs.prepare.outputs.candidate != ''
+    uses: ./.github/workflows/checks.yml
+    with:
+      ref: ${{ needs.prepare.outputs.candidate }}
+  candidate-status:
+    needs: [prepare, verify-candidate]
+    if: always() && needs.prepare.outputs.candidate != ''
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - name: Record the tested candidate commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CANDIDATE_SHA: ${{ needs.prepare.outputs.candidate }}
+          RESULT: ${{ needs.verify-candidate.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          state=failure
+          if [ "$RESULT" = success ]; then state=success; fi
+          gh api "repos/$GH_REPO/statuses/$CANDIDATE_SHA" -f "state=$state" -f context="Release candidate checks" -f "target_url=$RUN_URL" -f description="Verify the release candidate before review"
