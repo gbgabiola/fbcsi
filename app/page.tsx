@@ -1,3 +1,4 @@
+import { publicSettings } from "../lib/settings";
 import type { Metadata } from "next";
 import { church, weeklySchedule } from "../lib/church";
 import { BibleGuide } from "./bible-guide";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   },
 };
 
-const churchSchema = {
+function churchSchemaFor(church: { name: string; url: string; logo: string; facebook: string; map: string; street: string; locality: string; region: string }) { return {
   "@context": "https://schema.org",
   "@type": "Church",
   name: church.name,
@@ -33,11 +34,14 @@ const churchSchema = {
     addressRegion: church.region,
     addressCountry: "PH",
   },
-};
+}; }
 
 const sundaySchedule = weeklySchedule.filter((gathering) => gathering.day === "Sunday" && gathering.start !== null);
 
-export default function Home() {
+export default async function Home() {
+  const settings = await publicSettings();
+  const publishedChurch = { ...church, ...settings };
+  const churchSchema = churchSchemaFor(publishedChurch);
   return (
     <main id="main">
       <script
@@ -46,9 +50,9 @@ export default function Home() {
       />
       <section className="hero" aria-labelledby="welcome-title">
         <div className="wrap hero-inner">
-          <p className="hero-location">San Isidro, San Fernando, Pampanga</p>
-          <h1 id="welcome-title">Come worship with us</h1>
-          <p className="hero-description">Join Fundamental Baptist Church this Sunday for Bible teaching and worship.</p>
+          <p className="hero-location">{settings.village}, {settings.locality}, {settings.region}</p>
+          <h1 id="welcome-title">{settings.welcomeTitle}</h1>
+          <p className="hero-description">{settings.welcomeText}</p>
           <ul className="sunday-schedule" aria-label="Sunday service times in Philippine time">
             {sundaySchedule.map(({ gathering, start }) => (
               <li key={gathering}>
@@ -59,7 +63,7 @@ export default function Home() {
           </ul>
           <div className="actions">
             <a className="button" href="#visit">Plan a visit</a>
-            <a className="text-link" href={church.map}>Get directions <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href={settings.map}>Get directions <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -67,11 +71,11 @@ export default function Home() {
         <div className="visit">
           <div>
             <h2 id="visit-title">Plan your visit</h2>
-            <address>{church.street}<br />{church.locality}, {church.region}, Philippines</address>
+            <address>{settings.street}<br />{settings.locality}, {settings.region}, Philippines</address>
           </div>
           <div className="visit-links">
-            <a className="button" href={church.map}>Get directions <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href={church.facebook}>Ask us on Facebook <span aria-hidden="true">↗</span></a>
+            <a className="button" href={settings.map}>Get directions <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href={settings.facebook}>Ask us on Facebook <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div className="schedule">
@@ -91,7 +95,7 @@ export default function Home() {
           <p className="sources">All times are Philippine time. Contact the church for outreach meeting points and schedule updates.</p>
         </div>
       </section>
-      <ChurchUpdates />
+      <ChurchUpdates facebook={settings.facebook} />
       <section id="beliefs" className="section beliefs-section" aria-labelledby="beliefs-title">
         <div className="wrap">
           <div className="section-intro">

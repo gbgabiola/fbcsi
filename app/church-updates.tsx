@@ -22,7 +22,7 @@ const latestPosts = [
   },
 ] as const;
 
-export function ChurchUpdates() {
+export function ChurchUpdates({ facebook = church.facebook }: { facebook?: string }) {
   return (
     <section id="updates" className="section wrap church-updates" aria-labelledby="updates-title">
       <div className="section-intro">
@@ -41,7 +41,7 @@ export function ChurchUpdates() {
           </li>
         ))}
       </ul>
-      <a className="button" href={church.facebook}>Visit the Facebook Page <span aria-hidden="true">↗</span></a>
+      <a className="button" href={facebook}>Visit the Facebook Page <span aria-hidden="true">↗</span></a>
     </section>
   );
 }
