@@ -6,7 +6,7 @@ export async function proxy(request: NextRequest) {
   const config = authConfig();
   let response = NextResponse.next({ request });
 
-  if (config) {
+  if (config && process.env.AUTH_PROVIDER !== "neon") {
     const supabase = createServerClient(config.url, config.key, {
       cookies: {
         getAll: () => request.cookies.getAll(),

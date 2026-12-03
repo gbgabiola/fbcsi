@@ -1,9 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { createSupabaseClient } from "../../lib/supabase/server";
-
-import { getAdminAccess } from "../../lib/supabase/admin";
+import { createAuthentication } from "../../lib/auth/server";
 
 export type SignInState = {
   email: string;
@@ -17,8 +15,8 @@ export async function signIn(state: SignInState, formData: FormData): Promise<Si
     return { email: "", step: "request", message: "Enter a valid email address." };
   }
 
-  const supabase = await createSupabaseClient();
-  if (!supabase) {
+  const authentication = await createAuthentication();
+  if (!authentication) {
     return { email, step: "request", message: "Administrator sign-in is currently unavailable." };
   }
 
@@ -27,7 +25,6 @@ export async function signIn(state: SignInState, formData: FormData): Promise<Si
     return { email, step: state.step, message: "Complete the security check and try again." };
   }
 
-  const captchaOptions = process.env.TURNSTILE_SITE_KEY ? { captchaToken } : {};
 
   if (state.step === "verify" && formData.get("intent") !== "resend") {
     const token = String(formData.get("code") ?? "").trim();
@@ -35,20 +32,20 @@ export async function signIn(state: SignInState, formData: FormData): Promise<Si
       return { email, step: "verify", message: "Enter the full code from your email (6 to 10 digits)." };
     }
 
-    const { error } = await supabase.auth.verifyOtp({ email, token, type: "email", options: captchaOptions });
+    const { error, isAdministrator } = await authentication.verifyCode(email, token, captchaToken);
     if (error) {
       return { email, step: "verify", message: "That code could not be verified. Try again or request a new code." };
     }
 
-    if ((await getAdminAccess(supabase)) !== "granted") {
-      await supabase.auth.signOut({ scope: "local" });
+    if (!isAdministrator) {
+      await authentication.signOut();
       return { email, step: "verify", message: "Administrator access could not be verified." };
     }
 
     redirect("/admin");
   }
 
-  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false, ...captchaOptions } });
+  const { error } = await authentication.requestCode(email, captchaToken);
   if (error && error.code !== "user_not_found") {
     console.warn("Administrator sign-in code request failed", { code: error.code, status: error.status });
   }
