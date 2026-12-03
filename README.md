@@ -2,7 +2,7 @@
 
 [![README views](https://hits.sh/github.com/gbgabiola/fbcsi.svg?label=README%20views&color=552146&labelColor=32142e)](https://hits.sh/github.com/gbgabiola/fbcsi/)
 
-Church website built with Next.js, TypeScript, and Supabase, deployed on [Vercel](https://fbcsi.vercel.app/). One administrator signs in using an email code.
+Church website built with Next.js, TypeScript, and Neon, deployed on [Vercel](https://fbcsi.vercel.app/). One administrator signs in using an email code.
 
 ## Development
 
@@ -18,11 +18,11 @@ Open http://localhost:3000. Public pages work without authentication configurati
 
 ## Configuration
 
-Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in .env.local or Vercel. Set SITE_URL to the production HTTPS address.
+Set NEON_AUTH_BASE_URL, a random NEON_AUTH_COOKIE_SECRET of at least 32 characters, and NEON_ADMIN_USER_ID in .env.local or Vercel. Disable public sign-ups in Neon Auth, create the sole administrator, and configure SMTP.
 
-Apply the migrations in supabase/migrations/. Disable public sign-ups and anonymous sign-ins in Supabase, create one confirmed administrator, and assign its Auth user ID to public.site_admin. Configure SMTP and include {{ .Token }} in the Magic Link email template.
+Set DATABASE_URL for server-side settings access and apply the SQL files in migrations/ in order. Set SITE_URL to the production HTTPS address. The administrator can publish church contact details and welcome content at /admin. Revision checks prevent stale tabs from overwriting changes.
 
-For CAPTCHA, set TURNSTILE_SITE_KEY in the app and configure the matching secret in Supabase Auth. Authorize the deployed hostname in Turnstile. Keep credentials out of Git. The staged Neon migration uses AUTH_PROVIDER=neon with NEON_AUTH_BASE_URL, NEON_AUTH_COOKIE_SECRET, and NEON_ADMIN_USER_ID. In Neon mode, configure TURNSTILE_SECRET_KEY on the application server for CAPTCHA verification. The default provider remains Supabase until the Neon login is verified.
+For CAPTCHA, set TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY on the application server and authorize the deployed hostname in Turnstile. Keep credentials out of Git.
 
 ## Checks and deployment
 

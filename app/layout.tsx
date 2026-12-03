@@ -1,8 +1,9 @@
+import { publicSettings } from "../lib/settings";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { church, churchContact } from "../lib/church";
+import { church } from "../lib/church";
 import { FooterIcon } from "./footer-icon";
 import { themeScript } from "./theme";
 import { ThemeSwitch } from "./theme-switch";
@@ -50,11 +51,13 @@ const footerLinks = [
   },
 ];
 
-function SiteFooter() {
-  const { phone, email, youtube, instagram } = churchContact;
+async function SiteFooter() {
+  const settings = await publicSettings();
+  const phone = settings.phone ? { label: settings.phone, dial: settings.phone.replace(/[^d+]/g, "") } : undefined;
+  const { email, youtube, instagram } = settings;
   const socials = [
     { icon: "youtube", label: "YouTube", href: youtube },
-    { icon: "facebook", label: "Facebook", href: church.facebook },
+    { icon: "facebook", label: "Facebook", href: settings.facebook },
     { icon: "instagram", label: "Instagram", href: instagram },
   ] as const;
 
@@ -64,9 +67,9 @@ function SiteFooter() {
         <div className="footer-identity">
           <Brand />
           <address className="footer-contact">
-            <a href={church.map}>
+            <a href={settings.map}>
               <FooterIcon name="address" />
-              <span>{church.village}<br />{church.locality}, Philippines</span>
+              <span>{settings.village}<br />{settings.locality}, Philippines</span>
             </a>
             {phone && (
               <a href={`tel:${phone.dial}`}>

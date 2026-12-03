@@ -1,0 +1,20 @@
+import { church, churchContact } from "./church";
+
+export const settingFields = [
+  ["village", "Village", church.village],
+  ["street", "Street address", church.street],
+  ["locality", "City", church.locality],
+  ["region", "Province", church.region],
+  ["map", "Map URL", church.map],
+  ["phone", "Phone number", churchContact.phone?.label || ""],
+  ["email", "Contact email", churchContact.email || ""],
+  ["facebook", "Facebook URL", church.facebook],
+  ["youtube", "YouTube URL", churchContact.youtube || ""],
+  ["instagram", "Instagram URL", churchContact.instagram || ""],
+  ["welcomeTitle", "Welcome heading", "Come worship with us"],
+  ["welcomeText", "Welcome introduction", "Join Fundamental Baptist Church this Sunday for Bible teaching and worship."],
+] as const;
+
+export type SettingKey = typeof settingFields[number][0];
+export type Settings = Record<SettingKey, string>;
+export const defaultSettings = Object.fromEntries(settingFields.map(([key, , value]) => [key, value])) as Settings;

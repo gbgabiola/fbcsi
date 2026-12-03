@@ -348,3 +348,5 @@ button:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 480px) {
   .reading-path { grid-template-columns: 1fr; }
 }
+
+.settings-field { display: grid; gap: .3rem; }
