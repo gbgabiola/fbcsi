@@ -2,7 +2,7 @@ import { createNeonAuth } from "@neon/auth/next/server";
 import { createSupabaseClient } from "../supabase/server";
 import { getAdminAccess } from "../supabase/admin";
 
-type OtpResult = Promise<{ error: { code?: string; status?: number } | null }>;
+type OtpResult = Promise<{ data?: { user?: { id: string; emailVerified?: boolean } } | null; error: { code?: string; status?: number } | null }>;
 type OtpMethods = {
   emailOtp: { sendVerificationOtp(input: { email: string; type: "sign-in" }): OtpResult };
   signIn: { emailOtp(input: { email: string; otp: string }): OtpResult };
@@ -33,8 +33,9 @@ export async function createAuthentication() {
         return auth.emailOtp.sendVerificationOtp({ email, type: "sign-in" });
       },
       async verifyCode(email: string, token: string, captchaToken: string) {
-        if (!(await verifyChallenge(captchaToken))) return { error: { code: "captcha_failed" } };
-        return auth.signIn.emailOtp({ email, otp: token });
+        if (!(await verifyChallenge(captchaToken))) return { error: { code: "captcha_failed" }, isAdministrator: false };
+        const result = await auth.signIn.emailOtp({ email, otp: token });
+        return { ...result, isAdministrator: !result.error && result.data?.user?.id === adminId && result.data.user.emailVerified === true };
       },
       async signOut() { return auth.signOut(); },
     };
@@ -45,7 +46,10 @@ export async function createAuthentication() {
   return {
     access: () => getAdminAccess(supabase),
     requestCode: (email: string, captchaToken: string) => supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false, ...options(captchaToken) } }),
-    verifyCode: (email: string, token: string, captchaToken: string) => supabase.auth.verifyOtp({ email, token, type: "email", options: options(captchaToken) }),
+    async verifyCode(email: string, token: string, captchaToken: string) {
+      const result = await supabase.auth.verifyOtp({ email, token, type: "email", options: options(captchaToken) });
+      return { ...result, isAdministrator: !result.error && (await getAdminAccess(supabase)) === "granted" };
+    },
     signOut: () => supabase.auth.signOut({ scope: "local" }),
   };
 }

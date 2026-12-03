@@ -32,12 +32,12 @@ export async function signIn(state: SignInState, formData: FormData): Promise<Si
       return { email, step: "verify", message: "Enter the full code from your email (6 to 10 digits)." };
     }
 
-    const { error } = await authentication.verifyCode(email, token, captchaToken);
+    const { error, isAdministrator } = await authentication.verifyCode(email, token, captchaToken);
     if (error) {
       return { email, step: "verify", message: "That code could not be verified. Try again or request a new code." };
     }
 
-    if ((await authentication.access()) !== "granted") {
+    if (!isAdministrator) {
       await authentication.signOut();
       return { email, step: "verify", message: "Administrator access could not be verified." };
     }
