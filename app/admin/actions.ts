@@ -1,13 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { createSupabaseClient } from "../../lib/supabase/server";
+import { createAuthentication } from "../../lib/auth/server";
 
 export async function signOut() {
-  const supabase = await createSupabaseClient();
-  if (!supabase) redirect("/sign-in");
+  const authentication = await createAuthentication();
+  if (!authentication) redirect("/sign-in");
 
-  const { error } = await supabase.auth.signOut({ scope: "local" });
-  const failed = error && error.code !== "session_not_found" && error.name !== "AuthSessionMissingError";
+  const { error } = await authentication.signOut();
+  const failed = error && error.code !== "session_not_found" && error.code !== "session_missing" && (!("name" in error) || error.name !== "AuthSessionMissingError");
   redirect(failed ? "/sign-in?status=sign-out-error" : "/sign-in");
 }

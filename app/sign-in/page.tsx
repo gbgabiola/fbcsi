@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { signOut } from "../admin/actions";
-import { getAdminAccess } from "../../lib/supabase/admin";
-import { createSupabaseClient } from "../../lib/supabase/server";
+import { createAuthentication } from "../../lib/auth/server";
 import { SignInForm } from "./sign-in-form";
 
 export const metadata: Metadata = { title: "Administrator sign-in", robots: { index: false, follow: false } };
@@ -11,8 +10,8 @@ export const dynamic = "force-dynamic";
 export default async function SignInPage({ searchParams }: {
   searchParams: Promise<{ status?: string | string[] }>;
 }) {
-  const supabase = await createSupabaseClient();
-  const access = supabase ? await getAdminAccess(supabase) : "signed-out";
+  const authentication = await createAuthentication();
+  const access = authentication ? await authentication.access() : "signed-out";
   const signOutFailed = (await searchParams).status === "sign-out-error";
 
   if (access === "granted" && !signOutFailed) redirect("/admin");
@@ -29,7 +28,7 @@ export default async function SignInPage({ searchParams }: {
         ) : (
           <>
             <p>Use the email address assigned to the church website administrator.</p>
-            {supabase ? <SignInForm siteKey={process.env.TURNSTILE_SITE_KEY} /> : <p>Administrator sign-in is currently unavailable.</p>}
+            {authentication ? <SignInForm siteKey={process.env.TURNSTILE_SITE_KEY} /> : <p>Administrator sign-in is currently unavailable.</p>}
           </>
         )}
       </div>

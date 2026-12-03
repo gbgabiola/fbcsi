@@ -22,7 +22,7 @@ Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in .env.local or Vercel. Set SITE_
 
 Apply the migrations in supabase/migrations/. Disable public sign-ups and anonymous sign-ins in Supabase, create one confirmed administrator, and assign its Auth user ID to public.site_admin. Configure SMTP and include {{ .Token }} in the Magic Link email template.
 
-For CAPTCHA, set TURNSTILE_SITE_KEY in the app and configure the matching secret in Supabase Auth. Authorize the deployed hostname in Turnstile. Keep credentials out of Git.
+For CAPTCHA, set TURNSTILE_SITE_KEY in the app and configure the matching secret in Supabase Auth. Authorize the deployed hostname in Turnstile. Keep credentials out of Git. The staged Neon migration uses AUTH_PROVIDER=neon with NEON_AUTH_BASE_URL, NEON_AUTH_COOKIE_SECRET, and NEON_ADMIN_USER_ID. In Neon mode, configure TURNSTILE_SECRET_KEY on the application server for CAPTCHA verification. The default provider remains Supabase until the Neon login is verified.
 
 ## Checks and deployment
 

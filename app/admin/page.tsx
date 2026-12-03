@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getAdminAccess } from "../../lib/supabase/admin";
-import { createSupabaseClient } from "../../lib/supabase/server";
+import { createAuthentication } from "../../lib/auth/server";
 import { signOut } from "./actions";
 
 export const metadata: Metadata = { title: "Church administration", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  const supabase = await createSupabaseClient();
-  if (!supabase || (await getAdminAccess(supabase)) !== "granted") redirect("/sign-in");
+  const authentication = await createAuthentication();
+  if (!authentication || (await authentication.access()) !== "granted") redirect("/sign-in");
 
   return (
     <main id="main" className="wrap section">
