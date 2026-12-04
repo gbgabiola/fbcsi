@@ -1,6 +1,8 @@
 import { publicSettings } from "../lib/settings";
 import { publicAnnouncements } from "../lib/announcements";
 import { publicEvents } from "../lib/events";
+import { latestSermons } from "../lib/sermons";
+import { RecentSermons } from "./sermon-cards";
 import { eventOccurrences } from "../lib/event-fields";
 import { UpcomingEvents } from "./event-cards";
 import { AnnouncementFeed } from "./announcement-feed";
@@ -43,7 +45,7 @@ function churchSchemaFor(church: { name: string; url: string; logo: string; face
 }; }
 
 export default async function Home() {
-  const [settings, announcements, events] = await Promise.all([publicSettings(), publicAnnouncements(), publicEvents()]);
+  const [settings, announcements, events, sermons] = await Promise.all([publicSettings(), publicAnnouncements(), publicEvents(), latestSermons()]);
   const weeklySchedule = scheduleForDisplay(settings.weeklySchedule);
   const sundaySchedule = weeklySchedule.filter(({ day }) => day === "Sunday");
   const publishedChurch = { ...church, ...settings };
@@ -103,6 +105,7 @@ export default async function Home() {
       </section>
       <UpcomingEvents items={eventOccurrences(events).slice(0, 6)} initialNow={Date.now()} />
       <AnnouncementFeed items={announcements} initialNow={Date.now()} />
+      <RecentSermons items={sermons.items.slice(0, 3)} />
       <ChurchUpdates facebook={settings.facebook} />
       <section id="beliefs" className="section beliefs-section" aria-labelledby="beliefs-title">
         <div className="wrap">

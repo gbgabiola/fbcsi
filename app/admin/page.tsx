@@ -22,6 +22,7 @@ export default async function AdminPage() {
         <p>You are signed in as the site administrator.</p>
         <p><Link href="/admin/announcements">Manage announcements</Link></p>
         <p><Link href="/admin/events">Manage events and calendar</Link></p>
+        <p><Link href="/admin/sermons">Manage sermon library</Link></p>
         <h2>Church settings</h2>
         {settings ? <SettingsForm {...settings} /> : <p role="alert">Church settings are temporarily unavailable. Try again later.</p>}
         <form className="sign-out" action={signOut}>
