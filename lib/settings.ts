@@ -1,3 +1,4 @@
+import { scheduleFromForm, validateWeeklySchedule } from "./schedule";
 import { neon } from "@neondatabase/serverless";
 import { unstable_cache } from "next/cache";
 import { defaultSettings, settingFields, type Settings } from "./settings-fields";
@@ -11,13 +12,15 @@ export async function readSettings() {
   const sql = settingsDatabase();
   const rows = await sql`select "values", revision from public.church_settings where singleton = true`;
   if (!rows[0]) throw new Error("Settings have not been initialized");
-  return { values: { ...defaultSettings, ...rows[0].values } as Settings, revision: Number(rows[0].revision) };
+  const values = { ...defaultSettings, ...rows[0].values } as Settings;
+  values.weeklySchedule = validateWeeklySchedule(values.weeklySchedule);
+  return { values, revision: Number(rows[0].revision) };
 }
 
 export const publicSettings = unstable_cache(async () => {
   if (!process.env.DATABASE_URL) return defaultSettings;
   return (await readSettings()).values;
-}, ["church-settings"], { revalidate: 300 });
+}, ["church-settings-v2"], { revalidate: 300 });
 
 export function validateSettings(form: FormData): Settings {
   const settings = { ...defaultSettings };
@@ -39,5 +42,6 @@ export function validateSettings(form: FormData): Settings {
     if (key === "phone" && value && !/^\+?[\d\s()-]{7,30}$/.test(value)) throw new Error("Enter a valid phone number.");
     settings[key] = value;
   }
+  settings.weeklySchedule = scheduleFromForm(form);
   return settings;
 }

@@ -262,7 +262,7 @@ h3 { font-size: 1.55rem; }
 .admin-panel h1 { font-size: clamp(2rem, 5vw, 3.65rem); }
 .admin-form { display: grid; gap: .6rem; margin-top: 1.5rem; }
 .admin-form label { font-weight: 650; }
-.admin-form input, .admin-form textarea { min-width: 0; background: var(--surface); color: var(--ink); padding: .65rem; border: 1px solid var(--soft); border-radius: 4px; font: inherit; }
+.admin-form input, .admin-form textarea, .admin-form select { min-width: 0; background: var(--surface); color: var(--ink); padding: .65rem; border: 1px solid var(--soft); border-radius: 4px; font: inherit; }
 .admin-form p, .admin-form .actions { margin: 0; }
 .admin-form input + label { margin-top: .45rem; }
 button.button, .secondary-button { border: 1px solid transparent; cursor: pointer; font: inherit; font-weight: 700; }
@@ -352,3 +352,12 @@ button:disabled { opacity: .65; cursor: wait; }
 .settings-field { display: grid; gap: .3rem; }
 
 .admin-form textarea { resize: vertical; }
+
+.schedule-editor, .schedule-entry { min-width: 0; display: grid; gap: 1rem; border: 1px solid var(--line); padding: 1rem; }
+.schedule-editor { margin: 1rem 0; }
+.schedule-editor legend { font-weight: 650; padding: 0 .35rem; }
+.schedule-inputs { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: .75rem; }
+.schedule-editor button { justify-self: start; }
+@media (max-width: 650px) {
+  .schedule-inputs { grid-template-columns: 1fr; }
+}
