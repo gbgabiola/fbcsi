@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { church } from "../lib/church";
+import { telephoneHref } from "../lib/contact";
 import { FooterIcon } from "./footer-icon";
 import { themeScript } from "./theme";
 import { ThemeSwitch } from "./theme-switch";
@@ -53,7 +54,7 @@ const footerLinks = [
 
 async function SiteFooter() {
   const settings = await publicSettings();
-  const phone = settings.phone ? { label: settings.phone, dial: settings.phone.replace(/[^d+]/g, "") } : undefined;
+  const phoneHref = telephoneHref(settings.phone);
   const { email, youtube, instagram } = settings;
   const socials = [
     { icon: "youtube", label: "YouTube", href: youtube },
@@ -71,10 +72,10 @@ async function SiteFooter() {
               <FooterIcon name="address" />
               <span>{settings.village}<br />{settings.locality}, Philippines</span>
             </a>
-            {phone && (
-              <a href={`tel:${phone.dial}`}>
+            {phoneHref && (
+              <a href={phoneHref}>
                 <FooterIcon name="phone" />
-                <span>{phone.label}</span>
+                <span>{settings.phone}</span>
               </a>
             )}
             {email && (
