@@ -92,11 +92,9 @@ export function EventCards({
 export function UpcomingEvents({
   items,
   initialNow,
-  headingLevel = 3,
 }: {
   items: EventOccurrence[];
   initialNow: number;
-  headingLevel?: 2 | 3;
 }) {
   if (!items.length) return null;
   return (
