@@ -361,3 +361,6 @@ button:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 650px) {
   .schedule-inputs { grid-template-columns: 1fr; }
 }
+
+.settings-group { min-width: 0; display: grid; gap: 1rem; border: 1px solid var(--line); padding: 1rem; margin: .5rem 0; }
+.settings-group legend { font-weight: 650; padding: 0 .35rem; }

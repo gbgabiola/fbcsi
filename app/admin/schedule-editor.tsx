@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { maximumGatherings, weekDays, type ScheduleEntry } from "../../lib/schedule";
 
-export function ScheduleEditor({ entries, disabled }: { entries: ScheduleEntry[]; disabled: boolean }) {
+export function ScheduleEditor({ entries, disabled, onChange }: { entries: ScheduleEntry[]; disabled: boolean; onChange?: () => void }) {
   const [rows, setRows] = useState(() => entries.map((entry, id) => ({ ...entry, id })));
   const nextId = useRef(entries.length);
+  useEffect(() => { onChange?.(); }, [rows, onChange]);
   function updateEntry(id: number, changes: Partial<ScheduleEntry>) {
     setRows((current) => current.map((entry) => entry.id === id ? { ...entry, ...changes } : entry));
   }
