@@ -47,6 +47,7 @@ const footerLinks = [
     heading: "Explore",
     links: [
       { label: "Latest updates", href: "/#updates" },
+      { label: "Church events", href: "/events" },
       { label: "Bible guide", href: "/#bible" },
     ],
   },

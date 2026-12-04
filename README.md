@@ -25,7 +25,7 @@ Set the values in `.env.example` in `.env.local` or your hosting environment:
 - `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` for sign-in protection. Authorize the website hostname in Turnstile.
 - `SITE_URL` for the production HTTPS address.
 
-Manage contact details, welcome content and weekly gatherings at `/admin`; manage announcements at `/admin/announcements`. Schedule and expiry times use Philippine time.
+Manage contact details, welcome content and weekly gatherings at `/admin`; manage announcements at `/admin/announcements` and calendar events at `/admin/events`. Schedule and expiry times use Philippine time.
 
 ## Commands
 
