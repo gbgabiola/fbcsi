@@ -1,4 +1,6 @@
 import { publicSettings } from "../lib/settings";
+import { publicAnnouncements } from "../lib/announcements";
+import { AnnouncementFeed } from "./announcement-feed";
 import type { Metadata } from "next";
 import { church } from "../lib/church";
 import { scheduleForDisplay } from "../lib/schedule";
@@ -38,7 +40,7 @@ function churchSchemaFor(church: { name: string; url: string; logo: string; face
 }; }
 
 export default async function Home() {
-  const settings = await publicSettings();
+  const [settings, announcements] = await Promise.all([publicSettings(), publicAnnouncements()]);
   const weeklySchedule = scheduleForDisplay(settings.weeklySchedule);
   const sundaySchedule = weeklySchedule.filter(({ day }) => day === "Sunday");
   const publishedChurch = { ...church, ...settings };
@@ -96,6 +98,7 @@ export default async function Home() {
           <p className="sources">All times are Philippine time. Contact the church for outreach meeting points and schedule updates.</p>
         </div>
       </section>
+      <AnnouncementFeed items={announcements} initialNow={Date.now()} />
       <ChurchUpdates facebook={settings.facebook} />
       <section id="beliefs" className="section beliefs-section" aria-labelledby="beliefs-title">
         <div className="wrap">
