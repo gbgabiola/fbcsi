@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { defaultWeeklySchedule, maximumGatherings, scheduleForDisplay, scheduleFromForm, validateWeeklySchedule } from "../lib/schedule.ts";
+import { defaultWeeklySchedule, fixedGatherings, isFixedGathering, maximumGatherings, scheduleForDisplay, scheduleFromForm, validateWeeklySchedule } from "../lib/schedule.ts";
 
 function formFor(entries) {
   const form = new FormData();
@@ -12,7 +12,7 @@ function formFor(entries) {
   return form;
 }
 
-const gathering = { day: "Sunday", gathering: "Worship Service", time: "09:30" };
+const gathering = { day: "Monday", gathering: "Bible Study", time: "09:30" };
 
 test("the default schedule preserves confirmed times and the unconfirmed Friday outreach", () => {
   const schedule = validateWeeklySchedule(defaultWeeklySchedule);
@@ -21,40 +21,43 @@ test("the default schedule preserves confirmed times and the unconfirmed Friday 
   assert.deepEqual(schedule.find(({ day }) => day === "Friday"), { day: "Friday", gathering: "Outreach in San Jose", time: "" });
 });
 
-test("schedule submissions retain additions, removals and edited days and names", () => {
+test("schedule submissions retain additions, removals and edited days and names alongside fixed services", () => {
   const entries = [
+    ...fixedGatherings,
     { day: "Monday", gathering: "  Bible Study  ", time: "18:15" },
     { day: "Saturday", gathering: "Community outreach", time: "" },
   ];
   const parsed = scheduleFromForm(formFor(entries));
-  assert.deepEqual(parsed, [{ ...entries[0], gathering: "Bible Study" }, entries[1]]);
+  assert.deepEqual(parsed, [...fixedGatherings, { ...entries[2], gathering: "Bible Study" }, entries[3]]);
   assert.deepEqual(validateWeeklySchedule(JSON.parse(JSON.stringify(parsed))), parsed);
 });
 
 test("invalid, missing or oversized schedules cannot be published", () => {
-  for (const value of [null, {}, [], Array(maximumGatherings + 1).fill(gathering), [null],
-    [{ ...gathering, day: "Someday" }], [{ ...gathering, gathering: " " }],
-    [{ ...gathering, gathering: "x".repeat(81) }], [{ ...gathering, gathering: 42 }]]) {
+  for (const value of [null, {}, [], Array(maximumGatherings + 1).fill(gathering),
+    [...fixedGatherings, null], [...fixedGatherings, { ...gathering, day: "Someday" }],
+    [...fixedGatherings, { ...gathering, gathering: " " }],
+    [...fixedGatherings, { ...gathering, gathering: "x".repeat(81) }],
+    [...fixedGatherings, { ...gathering, gathering: 42 }]]) {
     assert.throws(() => validateWeeklySchedule(value));
   }
-  assert.equal(validateWeeklySchedule(Array(maximumGatherings).fill(gathering)).length, maximumGatherings);
+  assert.equal(validateWeeklySchedule([...fixedGatherings, ...Array(maximumGatherings - 2).fill(gathering)]).length, maximumGatherings);
 });
 
 test("only complete 24-hour times or an intentionally blank time are accepted", () => {
   for (const time of ["24:00", "12:60", "9:30", "09:30:00", "9 AM", " ", 900, null]) {
-    assert.throws(() => validateWeeklySchedule([{ ...gathering, time }]));
+    assert.throws(() => validateWeeklySchedule([...fixedGatherings, { ...gathering, time }]));
   }
   assert.deepEqual(scheduleForDisplay(["00:00", "12:00", "23:59", ""].map((time) => ({ ...gathering, time }))).map(({ start }) => start?.label ?? null), ["12:00 AM", "12:00 PM", "11:59 PM", null]);
 });
 
-test("incomplete or file-valued form fields are rejected without losing existing schedule data", () => {
-  const form = formFor([gathering]);
+test("incomplete or file-valued form fields are rejected", () => {
+  const form = formFor(fixedGatherings);
   form.delete("scheduleTime");
   assert.throws(() => scheduleFromForm(form), /incomplete/);
-  const fileForm = formFor([gathering]);
+  const fileForm = formFor(fixedGatherings);
   fileForm.set("scheduleGathering", new Blob(["not a name"]), "name.txt");
-  assert.throws(() => scheduleFromForm(fileForm), /Check gathering 1/);
-  assert.throws(() => scheduleFromForm(new FormData()), /between 1 and/);
+  assert.throws(() => scheduleFromForm(fileForm));
+  assert.throws(() => scheduleFromForm(new FormData()), /between 2 and/);
 });
 
 test("public schedules sort by weekday and time without changing editor order", () => {
@@ -71,4 +74,20 @@ test("public schedules sort by weekday and time without changing editor order", 
     ["Sunday", "08:30"], ["Sunday", "09:30"], ["Sunday", ""], ["Monday", "18:00"], ["Saturday", "09:00"],
   ]);
   assert.deepEqual(entries, original);
+});
+
+test("fixed Sunday Worship and Wednesday Prayer cannot be changed, removed or duplicated through a crafted submission", () => {
+  assert.deepEqual(scheduleFromForm(formFor(fixedGatherings)), fixedGatherings);
+  for (let index = 0; index < fixedGatherings.length; index++) {
+    const fixed = fixedGatherings[index];
+    assert.equal(isFixedGathering(fixed), true);
+    for (const change of [{ day: "Friday" }, { gathering: "Different service" }, { time: "10:00" }, { time: "" }]) {
+      const changed = fixedGatherings.map((entry, position) => position === index ? { ...entry, ...change } : entry);
+      assert.throws(() => scheduleFromForm(formFor(changed)), /fixed and cannot/);
+      assert.equal(isFixedGathering({ ...fixed, ...change }), false);
+    }
+    assert.throws(() => scheduleFromForm(formFor([...fixedGatherings.filter((_, position) => position !== index), gathering])), /fixed and cannot/);
+    assert.throws(() => scheduleFromForm(formFor([...fixedGatherings, fixed])), /fixed and cannot/);
+  }
+  assert.equal(isFixedGathering(gathering), false);
 });
