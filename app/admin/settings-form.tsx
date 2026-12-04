@@ -12,7 +12,19 @@ export function SettingsForm({ values, revision }: { values: Settings; revision:
       {settingFields.map(([key, label]) => (
         <div key={key} className="settings-field">
           <label htmlFor={key}>{label}</label>
-          <input id={key} name={key} defaultValue={values[key]} maxLength={500} autoComplete="off" />
+          {key === "welcomeText" ? (
+            <textarea id={key} name={key} defaultValue={values[key]} maxLength={500} rows={4} required />
+          ) : (
+            <input
+              id={key}
+              name={key}
+              type={key === "email" ? "email" : key === "phone" ? "tel" : ["map", "facebook", "youtube", "instagram"].includes(key) ? "url" : "text"}
+              defaultValue={values[key]}
+              maxLength={500}
+              required={!["youtube", "instagram", "phone", "email"].includes(key)}
+              autoComplete="off"
+            />
+          )}
         </div>
       ))}
       <p role="status">{state.message}</p>
