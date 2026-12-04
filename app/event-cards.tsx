@@ -7,10 +7,13 @@ import type { EventOccurrence } from "../lib/event-fields";
 export function EventCards({
   items,
   initialNow,
+  headingLevel = 3,
 }: {
   items: EventOccurrence[];
   initialNow: number;
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const [now, setNow] = useState(initialNow);
   useEffect(() => {
     setNow(Date.now());
@@ -49,7 +52,7 @@ export function EventCards({
               {date.format(new Date(item.occurrenceStart))}
             </time>
           </p>
-          <h3>{item.title}</h3>
+          <Heading className="event-title">{item.title}</Heading>
           {item.status === "cancelled" && (
             <p className="event-cancelled">
               <strong>Cancelled</strong>
@@ -89,9 +92,11 @@ export function EventCards({
 export function UpcomingEvents({
   items,
   initialNow,
+  headingLevel = 3,
 }: {
   items: EventOccurrence[];
   initialNow: number;
+  headingLevel?: 2 | 3;
 }) {
   if (!items.length) return null;
   return (

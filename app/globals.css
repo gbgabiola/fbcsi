@@ -382,3 +382,5 @@ button:disabled { opacity: .65; cursor: wait; }
 .event-time-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
 .event-cancelled { font-weight: 650; border-left: 4px solid var(--gold); padding-left: .75rem; }
 @media (max-width: 650px) { .event-list, .event-time-inputs { grid-template-columns: 1fr; } }
+
+.event-title { font-size: 1.5rem; }

@@ -48,6 +48,7 @@ export default async function EventsPage({
       <EventCards
         items={items.slice((page - 1) * 20, page * 20)}
         initialNow={now}
+        headingLevel={2}
       />
       {(page > 1 || items.length > 20) && (
         <nav className="actions" aria-label="Event pages">
