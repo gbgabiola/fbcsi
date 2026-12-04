@@ -1,6 +1,7 @@
 import { publicSettings } from "../lib/settings";
 import type { Metadata } from "next";
-import { church, weeklySchedule } from "../lib/church";
+import { church } from "../lib/church";
+import { scheduleForDisplay } from "../lib/schedule";
 import { BibleGuide } from "./bible-guide";
 import { ChurchUpdates } from "./church-updates";
 
@@ -36,10 +37,10 @@ function churchSchemaFor(church: { name: string; url: string; logo: string; face
   },
 }; }
 
-const sundaySchedule = weeklySchedule.filter((gathering) => gathering.day === "Sunday" && gathering.start !== null);
-
 export default async function Home() {
   const settings = await publicSettings();
+  const weeklySchedule = scheduleForDisplay(settings.weeklySchedule);
+  const sundaySchedule = weeklySchedule.filter(({ day }) => day === "Sunday");
   const publishedChurch = { ...church, ...settings };
   const churchSchema = churchSchemaFor(publishedChurch);
   return (
@@ -54,9 +55,9 @@ export default async function Home() {
           <h1 id="welcome-title">{settings.welcomeTitle}</h1>
           <p className="hero-description">{settings.welcomeText}</p>
           <ul className="sunday-schedule" aria-label="Sunday service times in Philippine time">
-            {sundaySchedule.map(({ gathering, start }) => (
-              <li key={gathering}>
-                <time dateTime={start.time}>{start.label}</time>
+            {sundaySchedule.map(({ gathering, start }, index) => (
+              <li key={index}>
+                {start ? <time dateTime={start.time}>{start.label}</time> : <span>To be announced</span>}
                 <span>{gathering}</span>
               </li>
             ))}
@@ -83,8 +84,8 @@ export default async function Home() {
           <table aria-labelledby="weekly-schedule">
             <thead><tr><th scope="col">Day</th><th scope="col">Gathering</th><th scope="col">Start time</th></tr></thead>
             <tbody>
-              {weeklySchedule.map(({ day, gathering, start }) => (
-                <tr key={gathering}>
+              {weeklySchedule.map(({ day, gathering, start }, index) => (
+                <tr key={index}>
                   <td>{day}</td>
                   <th scope="row">{gathering}</th>
                   <td>{start ? <time dateTime={start.time}>{start.label}</time> : "To be announced"}</td>

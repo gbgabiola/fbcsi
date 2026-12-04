@@ -20,7 +20,7 @@ Open http://localhost:3000. Public pages work without authentication configurati
 
 Set NEON_AUTH_BASE_URL, a random NEON_AUTH_COOKIE_SECRET of at least 32 characters, and NEON_ADMIN_USER_ID in .env.local or Vercel. Disable public sign-ups in Neon Auth, create the sole administrator, and configure SMTP.
 
-Set DATABASE_URL for server-side settings access and apply the SQL files in migrations/ in order. Set SITE_URL to the production HTTPS address. The administrator can publish church contact details and welcome content at /admin. Revision checks prevent stale tabs from overwriting changes.
+Set DATABASE_URL for server-side settings access and apply the SQL files in migrations/ in order. Set SITE_URL to the production HTTPS address. The administrator can publish church contact details, welcome content, and weekly gatherings at /admin. Revision checks prevent stale tabs from overwriting changes.
 
 For CAPTCHA, set TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY on the application server and authorize the deployed hostname in Turnstile. Keep credentials out of Git.
 

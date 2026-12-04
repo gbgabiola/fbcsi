@@ -1,3 +1,4 @@
+import { defaultWeeklySchedule, type ScheduleEntry } from "./schedule";
 import { church, churchContact } from "./church";
 
 export const settingFields = [
@@ -16,5 +17,8 @@ export const settingFields = [
 ] as const;
 
 export type SettingKey = typeof settingFields[number][0];
-export type Settings = Record<SettingKey, string>;
-export const defaultSettings = Object.fromEntries(settingFields.map(([key, , value]) => [key, value])) as Settings;
+export type Settings = Record<SettingKey, string> & { weeklySchedule: ScheduleEntry[] };
+export const defaultSettings: Settings = {
+  ...Object.fromEntries(settingFields.map(([key, , value]) => [key, value])) as Record<SettingKey, string>,
+  weeklySchedule: defaultWeeklySchedule,
+};
