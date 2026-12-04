@@ -377,3 +377,8 @@ button:disabled { opacity: .65; cursor: wait; }
 .announcement-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1.5rem 0; }
 .announcement-filter select { font: inherit; padding: .5rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
 @media (max-width: 650px) { .announcement-list { grid-template-columns: 1fr; } }
+
+.event-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+.event-time-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.event-cancelled { font-weight: 650; border-left: 4px solid var(--gold); padding-left: .75rem; }
+@media (max-width: 650px) { .event-list, .event-time-inputs { grid-template-columns: 1fr; } }
