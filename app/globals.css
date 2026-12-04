@@ -364,3 +364,16 @@ button:disabled { opacity: .65; cursor: wait; }
 
 .settings-group { min-width: 0; display: grid; gap: 1rem; border: 1px solid var(--line); padding: 1rem; margin: .5rem 0; }
 .settings-group legend { font-weight: 650; padding: 0 .35rem; }
+
+.announcement-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.announcement-card { min-width: 0; border: 1px solid var(--line); padding: 1.25rem; background: var(--surface); overflow-wrap: anywhere; }
+.announcement-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.announcement-card time { color: var(--soft); font-size: .9rem; }
+.announcement-preview { margin: 1rem 0; }
+.announcement-preview summary { cursor: pointer; font-weight: 650; margin-bottom: .75rem; }
+.announcement-admin-list { list-style: none; padding: 0; }
+.announcement-admin-list li { padding: 1rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.announcement-admin-list h2 { font-size: 1.4rem; }
+.announcement-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1.5rem 0; }
+.announcement-filter select { font: inherit; padding: .5rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+@media (max-width: 650px) { .announcement-list { grid-template-columns: 1fr; } }

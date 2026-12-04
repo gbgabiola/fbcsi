@@ -5,6 +5,7 @@ import { settingFields, type Settings } from "../../lib/settings-fields";
 import { settingsDraftSignature } from "../../lib/settings-draft";
 import { saveSettings } from "./settings-actions";
 import { ScheduleEditor } from "./schedule-editor";
+import { useUnsavedChanges } from "./use-unsaved-changes";
 
 const groups = [
   { title: "Location", keys: ["village", "street", "locality", "region", "map"] },
@@ -15,11 +16,9 @@ const groups = [
 export function SettingsForm({ values, revision }: { values: Settings; revision: number }) {
   const formRef = useRef<HTMLFormElement>(null);
   const publishedSignature = useRef("");
-  const leaving = useRef(false);
   const [dirty, setDirty] = useState(false);
   const refreshDirty = useCallback(() => {
     if (formRef.current) setDirty(settingsDraftSignature(new FormData(formRef.current)) !== publishedSignature.current);
-    leaving.current = false;
   }, []);
   const [state, action, pending] = useActionState(async (previous: Awaited<ReturnType<typeof saveSettings>>, form: FormData) => {
     const submittedSignature = settingsDraftSignature(form);
@@ -36,34 +35,7 @@ export function SettingsForm({ values, revision }: { values: Settings; revision:
     refreshDirty();
   }, [refreshDirty]);
   useEffect(() => { if (!pending) refreshDirty(); }, [pending, refreshDirty]);
-  useEffect(() => {
-    if (!dirty) return;
-    function beforeUnload(event: BeforeUnloadEvent) {
-      if (leaving.current) return;
-      event.preventDefault();
-      event.returnValue = "";
-    }
-    function followLink(event: MouseEvent) {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
-      const link = event.target.closest("a[href]");
-      if (!(link instanceof HTMLAnchorElement) || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
-      const destination = new URL(link.href);
-      if (!["http:", "https:"].includes(destination.protocol)) return;
-      if (destination.origin === location.origin && destination.pathname === location.pathname && destination.search === location.search) return;
-      if (!window.confirm("You have unpublished changes. Leave this page?")) {
-        event.preventDefault();
-        event.stopPropagation();
-      } else {
-        leaving.current = true;
-      }
-    }
-    window.addEventListener("beforeunload", beforeUnload);
-    document.addEventListener("click", followLink, true);
-    return () => {
-      window.removeEventListener("beforeunload", beforeUnload);
-      document.removeEventListener("click", followLink, true);
-    };
-  }, [dirty]);
+  useUnsavedChanges(dirty);
 
   return (
     <form ref={formRef} action={action} className="admin-form" onChange={refreshDirty} onReset={(event) => event.preventDefault()}>

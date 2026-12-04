@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createAuthentication } from "../../lib/auth/server";
 import { signOut } from "./actions";
@@ -19,6 +20,7 @@ export default async function AdminPage() {
       <div className="admin-panel">
         <h1>Church administration</h1>
         <p>You are signed in as the site administrator.</p>
+        <p><Link href="/admin/announcements">Manage announcements</Link></p>
         <h2>Church settings</h2>
         {settings ? <SettingsForm {...settings} /> : <p role="alert">Church settings are temporarily unavailable. Try again later.</p>}
         <form className="sign-out" action={signOut}>
