@@ -384,3 +384,16 @@ button:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 650px) { .event-list, .event-time-inputs { grid-template-columns: 1fr; } }
 
 .event-title { font-size: 1.5rem; }
+
+.sermon-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+.sermon-title { font-size: 1.5rem; }
+.sermon-meta { color: var(--soft); }
+.sermon-detail { max-width: 56rem; }
+.sermon-search { display: grid; gap: .5rem; margin: 1.5rem 0; }
+.sermon-search-controls { display: flex; flex-wrap: wrap; gap: .75rem; }
+.sermon-search input { min-width: 0; flex: 1 1 15rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: .7rem; font: inherit; }
+.sermon-player { position: relative; aspect-ratio: 16 / 9; min-height: 200px; background: var(--cream); border: 1px solid var(--line); }
+.sermon-player iframe, .sermon-video-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sermon-video-placeholder { display: grid; place-items: center; padding: 1rem; text-align: center; }
+@media (max-width: 980px) { .sermon-list { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 650px) { .sermon-list { grid-template-columns: 1fr; } }
