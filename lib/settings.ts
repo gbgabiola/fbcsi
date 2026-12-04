@@ -1,3 +1,4 @@
+import { churchContentFields, churchContentFromForm } from "./church-content";
 import { scheduleFromForm, validateWeeklySchedule } from "./schedule";
 import { neon } from "@neondatabase/serverless";
 import { unstable_cache } from "next/cache";
@@ -20,11 +21,12 @@ export async function readSettings() {
 export const publicSettings = unstable_cache(async () => {
   if (!process.env.DATABASE_URL) return defaultSettings;
   return (await readSettings()).values;
-}, ["church-settings-v2"], { revalidate: 300 });
+}, ["church-settings-v3"], { revalidate: 300 });
 
 export function validateSettings(form: FormData): Settings {
-  const settings = { ...defaultSettings };
+  const settings = { ...defaultSettings, ...churchContentFromForm(form) };
   for (const [key, label] of settingFields) {
+    if (churchContentFields.some(([contentKey]) => contentKey === key)) continue;
     const value = String(form.get(key) ?? "").trim();
     if (value.length > 500 || (!value && !["youtube", "instagram", "phone", "email"].includes(key))) throw new Error(label + " is required and must be at most 500 characters.");
     if (value && ["map", "facebook", "youtube", "instagram"].includes(key)) {
