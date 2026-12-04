@@ -38,9 +38,11 @@ Vercel deploys main to production and creates pull request previews. The build s
 
 Use short-lived branches and focused Conventional Commits, such as feat(admin), fix(auth), and docs(readme). Open a pull request into main and merge after CI passes using a merge commit to preserve individual commits. Delete the merged remote and local branches.
 
-Use Semantic Versioning in package.json. Prepare version changes with npm version patch --no-git-tag-version on a release branch, then commit both package files and merge through a pull request. Use minor for features and major for incompatible changes.
+Release Please evaluates merged Conventional Commits and maintains one pending release PR. Related features and fixes can accumulate there. Documentation, tests, refactoring, and CI changes normally wait for a user-facing release. Review the version bump and concise change bullets after each PR, and merge the release PR when the batch is ready.
 
-Create an annotated vX.Y.Z tag matching the merged package version and push it to trigger the validated GitHub Release workflow. Confirm the corresponding Vercel production deployment separately.
+The Release workflow checks main and explicitly verifies the release candidate commit. Review its Release candidate checks status before merging. Merging the release PR with a merge commit publishes the version tag and GitHub Release after main passes verification. Vercel deploys main independently, so confirm the corresponding production deployment before describing a release as live.
+
+GitHub must allow Actions to create pull requests for this workflow. The workflow has no approval or automatic merge step.
 
 ## License
 
