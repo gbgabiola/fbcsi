@@ -6,12 +6,12 @@ const now = Date.parse("2026-12-05T00:00:00Z");
 const id = "67c8033f-7075-4dca-aa05-7491971e437e";
 function form(values = {}) {
   const data = new FormData();
-  for (const [key, value] of Object.entries({ id, revision: "0", title: " Church gathering ", body: " Welcome everyone. ", intent: "draft", expiresAt: "", ...values })) data.set(key, value);
+  for (const [key, value] of Object.entries({ id, revision: "0", title: " Sunday Worship and Fellowship ", body: " Join us for Sunday School at 8:30 AM and worship at 9:30 AM in San Isidro Village, San Fernando, Pampanga. Visitors and families are welcome. ", intent: "draft", expiresAt: "", ...values })) data.set(key, value);
   return data;
 }
 
 test("announcement drafts validate and trim their public text", () => {
-  assert.deepEqual(validateAnnouncement(form(), now), { id, revision: 0, title: "Church gathering", body: "Welcome everyone.", status: "draft", expiresAt: null });
+  assert.deepEqual(validateAnnouncement(form(), now), { id, revision: 0, title: "Sunday Worship and Fellowship", body: "Join us for Sunday School at 8:30 AM and worship at 9:30 AM in San Isidro Village, San Fernando, Pampanga. Visitors and families are welcome.", status: "draft", expiresAt: null });
 });
 
 test("expiry converts Philippine time to UTC without depending on the server timezone", () => {
@@ -42,7 +42,7 @@ test("missing, file-valued, oversized and malformed fields cannot reach persiste
 });
 
 test("expired announcements disappear at the exact boundary while future publications stay hidden", () => {
-  const item = { id, title: "Title", body: "Plain text", publishedAt: new Date(now - 1000).toISOString(), expiresAt: null };
+  const item = { id, title: "Wednesday Prayer Meeting", body: "Gather with us at 6:00 PM for prayer and encouragement. Please contact the church for directions or prayer concerns.", publishedAt: new Date(now - 1000).toISOString(), expiresAt: null };
   const records = [item, { ...item, id: "expired", expiresAt: new Date(now).toISOString() }, { ...item, id: "future", publishedAt: new Date(now + 1000).toISOString() }, { ...item, id: "active", expiresAt: new Date(now + 1000).toISOString() }];
   assert.deepEqual(visibleAnnouncements(records, now).map(({ id }) => id), [id, "active"]);
   assert.deepEqual(visibleAnnouncements(records, now + 1000).map(({ id }) => id), [id, "future"]);
