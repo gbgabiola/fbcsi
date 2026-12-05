@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createAuthentication } from "../../../lib/auth/server";
+import { ExportFileCheck } from "./export-file-check";
 import { ExportDownload } from "./export-download";
 export const metadata: Metadata = {
   title: "Export church content",
@@ -27,6 +28,7 @@ export default async function ExportPage() {
           administrator accounts are managed separately.
         </p>
         <ExportDownload />
+        <ExportFileCheck />
         <p>
           <Link href="/admin">Back to church settings</Link>
         </p>
