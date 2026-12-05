@@ -1,7 +1,9 @@
+import { churchContentFields } from "./church-content";
 import { defaultWeeklySchedule, type ScheduleEntry } from "./schedule";
 import { church, churchContact } from "./church";
 
 export const settingFields = [
+  ...churchContentFields.map(([key, label]) => [key, label, ""] as const),
   ["village", "Village", church.village],
   ["street", "Street address", church.street],
   ["locality", "City", church.locality],

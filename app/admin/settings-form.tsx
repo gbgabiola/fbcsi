@@ -4,6 +4,7 @@ import { useActionState, useCallback, useEffect, useRef, useState } from "react"
 import { settingFields, type Settings } from "../../lib/settings-fields";
 import { settingsDraftSignature } from "../../lib/settings-draft";
 import { saveSettings } from "./settings-actions";
+import { ChurchContentEditor } from "./church-content-editor";
 import { ScheduleEditor } from "./schedule-editor";
 import { useUnsavedChanges } from "./use-unsaved-changes";
 
@@ -63,6 +64,7 @@ export function SettingsForm({ values, revision }: { values: Settings; revision:
           ))}
         </fieldset>
       ))}
+      <ChurchContentEditor values={values} disabled={pending} />
       <ScheduleEditor entries={values.weeklySchedule} disabled={pending} onChange={refreshDirty} />
       <p role="status">{state.message}{dirty ? " You have unpublished changes." : ""}</p>
       <button className="button" type="submit" disabled={pending}>{pending ? "Publishing…" : "Publish settings"}</button>
