@@ -31,7 +31,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          sha=$(gh api "repos/$GH_REPO/pulls?state=open&base=main&per_page=100" --jq '[.[] | select(.head.ref | startswith("release-please--branches--main"))][0].head.sha // ""')
+          branch=$(gh api "repos/$GH_REPO/pulls?state=open&base=main&per_page=100" --jq '[.[] | select(.head.ref | startswith("release-please--branches--main"))][0].head.ref // ""')
+          sha=""
+          if [ -n "$branch" ]; then
+            sha=$(gh api "repos/$GH_REPO/git/ref/heads/$branch" --jq '.object.sha')
+          fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
   verify-candidate:
     needs: prepare
