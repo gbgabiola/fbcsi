@@ -68,9 +68,11 @@ export function toggleTextFormat(
     const left = text.slice(0, start).match(/\*+$/)?.[0].length || 0;
     const right = text.slice(end).match(/^\*+/)?.[0].length || 0;
     const active =
-      before === "*"
-        ? left % 2 === 1 && right % 2 === 1
-        : left >= 2 && right >= 2;
+      before === "_"
+        ? text[start - 1] === "_" && text[end] === "_"
+        : before === "*"
+          ? left % 2 === 1 && right % 2 === 1
+          : left >= 2 && right >= 2;
     if (active && start < end) {
       from -= before.length;
       to += after.length;

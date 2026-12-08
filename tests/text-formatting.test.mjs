@@ -4,7 +4,7 @@ import { toggleTextFormat as toggle } from "../lib/text-formatting.ts";
 test("inline formatting toggles without nesting duplicate markers", () => {
   for (const [before, after] of [
     ["**", "**"],
-    ["*", "*"],
+    ["_", "_"],
     ["[", "](https://example.com)"],
   ]) {
     let result = { text: "Gather for prayer", start: 0, end: 17 };
@@ -68,4 +68,12 @@ test("block controls toggle entire lines and replace existing block styles", () 
     toggle("- Sunday worship", 3, 6, "> ", "", true).text,
     "> Sunday worship",
   );
+});
+
+test("underscore italics toggle independently of bold", () => {
+  assert.equal(toggle("Prayer", 0, 6, "_", "_").text, "_Prayer_");
+  assert.equal(toggle("_Prayer_", 0, 8, "_", "_").text, "Prayer");
+  assert.equal(toggle("_Prayer_", 1, 7, "_", "_").text, "Prayer");
+  assert.equal(toggle("**Prayer**", 0, 10, "_", "_").text, "_**Prayer**_");
+  assert.equal(toggle("**Prayer**", 2, 8, "_", "_").text, "**_Prayer_**");
 });

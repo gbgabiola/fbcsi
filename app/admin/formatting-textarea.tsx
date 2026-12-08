@@ -92,7 +92,7 @@ export function FormattingTextarea(props: Props) {
           {(
             [
               ["Bold", "**", "**", false],
-              ["Italic", "*", "*", false],
+              ["Italic", "_", "_", false],
               ["Heading", "## ", "", true],
               ["Bullets", "- ", "", true],
               ["Numbered list", "1. ", "", true],
