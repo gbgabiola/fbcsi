@@ -1,5 +1,6 @@
 "use client";
 import { useId, useRef, useState, type TextareaHTMLAttributes } from "react";
+import { toggleTextFormat } from "../../lib/text-formatting";
 import { FormattedText } from "../formatted-text";
 type Props = TextareaHTMLAttributes<HTMLTextAreaElement>;
 export function FormattingTextarea(props: Props) {
@@ -12,21 +13,15 @@ export function FormattingTextarea(props: Props) {
   function apply(before: string, after = "", line = false) {
     const area = ref.current;
     if (!area) return;
-    const start = line
-      ? text.lastIndexOf("\n", Math.max(0, area.selectionStart - 1)) + 1
-      : area.selectionStart;
-    const end = area.selectionEnd;
-    const selected = text.slice(start, end) || "text";
-    const insertion = line
-      ? selected
-          .split("\n")
-          .map(
-            (part, index) =>
-              (before === "1. " ? String(index + 1) + ". " : before) + part,
-          )
-          .join("\n")
-      : before + selected + after;
-    const next = text.slice(0, start) + insertion + text.slice(end);
+    const edit = toggleTextFormat(
+      text,
+      area.selectionStart,
+      area.selectionEnd,
+      before,
+      after,
+      line,
+    );
+    const next = edit.text;
     if (props.maxLength && next.length > props.maxLength) {
       setNotice("This formatting would exceed the field’s character limit.");
       return;
@@ -41,7 +36,7 @@ export function FormattingTextarea(props: Props) {
     area.dispatchEvent(new Event("input", { bubbles: true }));
     requestAnimationFrame(() => {
       area.focus();
-      area.setSelectionRange(start, start + insertion.length);
+      area.setSelectionRange(edit.start, edit.end);
     });
   }
   return (
@@ -107,6 +102,11 @@ export function FormattingTextarea(props: Props) {
           ).map(([label, before, after, line]) => (
             <button
               key={label}
+              title={label}
+              className={
+                "format-button format-" +
+                label.toLowerCase().replaceAll(" ", "-")
+              }
               type="button"
               disabled={props.disabled || preview}
               onMouseDown={(e) => e.preventDefault()}

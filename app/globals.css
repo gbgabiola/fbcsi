@@ -473,3 +473,11 @@ body:has(.cms-shell) > .site-header, body:has(.cms-shell) > .footer-shell { disp
 .formatting-tabs button { border:1px solid transparent; border-bottom:0; border-radius:6px 6px 0 0; padding:.6rem 1rem; background:transparent; color:var(--soft); font:inherit; font-size:.85rem; cursor:pointer; }
 .formatting-tabs button[aria-selected="true"] { background:var(--surface); color:var(--ink); border-color:var(--line); font-weight:650; margin-bottom:-1px; padding-bottom:calc(.6rem + 1px); }
 .formatting-editor [role="tabpanel"][hidden] { display:none; }
+.formatting-toolbar { gap:.25rem; padding:.5rem .65rem; background:var(--surface); }
+.formatting-toolbar .format-button { border:0; background:transparent; border-radius:5px; padding:.4rem .65rem; min-height:34px; color:var(--soft); transition:background .15s,color .15s; }
+.formatting-toolbar .format-button:hover { background:var(--cream); color:var(--ink); }
+.formatting-toolbar .format-bold { font-weight:800; color:var(--ink); }
+.formatting-toolbar .format-italic { font-style:italic; }
+.formatting-toolbar .format-heading { font-weight:700; border-left:1px solid var(--line); border-radius:0; margin-left:.3rem; padding-left:.9rem; }
+.formatting-editor { box-shadow:0 1px 3px #00000008; }
+.formatting-editor:focus-within { border-color:var(--focus); }
