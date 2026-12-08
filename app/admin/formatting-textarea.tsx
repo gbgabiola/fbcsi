@@ -122,14 +122,34 @@ export function FormattingTextarea(props: Props) {
           value={text}
           defaultValue={undefined}
           hidden={preview}
+          onInvalid={(event) => {
+            props.onInvalid?.(event);
+            setPreview(false);
+            requestAnimationFrame(() => ref.current?.focus());
+          }}
+          onKeyDown={(event) => {
+            props.onKeyDown?.(event);
+            if (
+              event.defaultPrevented ||
+              event.altKey ||
+              !(event.ctrlKey || event.metaKey)
+            )
+              return;
+            const key = event.key.toLowerCase();
+            if (key === "b" || key === "i") {
+              event.preventDefault();
+              apply(key === "b" ? "**" : "_", key === "b" ? "**" : "_");
+            }
+          }}
           onChange={(event) => {
             setLocal(event.target.value);
             props.onChange?.(event);
           }}
         />
       </div>
-      {preview && (
+      {
         <div
+          hidden={!preview}
           className="formatting-preview"
           role="tabpanel"
           id={tabId + "-panel-1"}
@@ -137,12 +157,13 @@ export function FormattingTextarea(props: Props) {
           tabIndex={0}
         >
           <FormattedText>
-            {text || "Your formatted content will appear here."}
+            {preview ? text || "Your formatted content will appear here." : ""}
           </FormattedText>
         </div>
-      )}
+      }
       <p className="formatting-help">
-        Use the toolbar or Markdown. Replace the example URL when adding a link.
+        Use the toolbar or Markdown. Ctrl/Cmd+B makes text bold; Ctrl/Cmd+I
+        italicizes it. Replace the example URL when adding a link.
       </p>
       {notice && <p role="status">{notice}</p>}
     </div>
