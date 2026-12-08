@@ -399,3 +399,56 @@ button:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 650px) { .sermon-list { grid-template-columns: 1fr; } }
 
 .church-story .announcement-body, .church-statement { max-width: 70ch; }
+
+/* Administration workspace */
+body:has(.cms-shell) > .site-header, body:has(.cms-shell) > .footer-shell { display:none; }
+.cms-shell { display:grid; grid-template-columns:16rem minmax(0,1fr); min-height:100dvh; background:var(--cream); }
+.cms-sidebar { position:sticky; top:0; height:100dvh; display:flex; flex-direction:column; padding:1.4rem 1rem; background:var(--surface); border-right:1px solid var(--line); }
+.cms-brand { display:flex; gap:.7rem; align-items:center; text-decoration:none; font-weight:700; font-size:.85rem; line-height:1.35; padding-bottom:2rem; }
+.cms-brand img { width:64px; height:auto; border-radius:4px; }
+.cms-brand small { display:block; font-size:.55rem; letter-spacing:.12em; margin-top:.4rem; color:var(--soft); }
+.cms-navigation { display:grid; gap:.35rem; }
+.cms-navigation > p,.cms-eyebrow { font-size:.65rem; font-weight:700; letter-spacing:.13em; color:var(--soft); }
+.cms-navigation > p { padding-inline:.8rem; }
+.cms-navigation a { display:flex; align-items:center; gap:.75rem; text-decoration:none; padding:.8rem; border-radius:8px; font-size:.9rem; }
+.cms-navigation a:hover { background:var(--cream); }
+.cms-navigation a[aria-current="page"] { background:var(--plum,#552146); color:#fff; }
+.cms-navigation svg { width:20px; height:20px; flex-shrink:0; }
+.cms-sidebar-bottom { margin-top:auto; padding:.8rem; display:grid; gap:1.2rem; font-size:.85rem; }
+.cms-sidebar-bottom button { width:100%; }
+.cms-workspace { min-width:0; display:flex; flex-direction:column; }
+.cms-topbar { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 2rem; background:var(--surface); border-bottom:1px solid var(--line); }
+.cms-topbar p { margin:0; font-weight:650; font-size:.9rem; }
+.cms-toolbar { display:flex; align-items:center; gap:1rem; }
+.cms-admin-label { font-size:.8rem; color:var(--soft); }
+.cms-shell main.wrap { width:100%; max-width:80rem; padding:2.5rem clamp(1.25rem,3vw,3rem); }
+.cms-shell .admin-panel { max-width:none; }
+.cms-shell h1 { font-size:clamp(2rem,3vw,2.8rem); margin-bottom:.65rem; }
+.cms-shell h2 { font-size:1.4rem; }
+.cms-shell h3 { font-size:1.15rem; }
+.cms-intro { color:var(--soft); margin-bottom:2rem; }
+.cms-quick { display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:space-between; align-items:center; background:var(--surface); border:1px solid var(--line); border-top:3px solid #dba052; border-radius:12px; padding:1.5rem; margin:2rem 0; }
+.cms-quick h2,.cms-quick p { margin:0 0 .5rem; }
+.cms-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.cms-cards article { display:flex; flex-direction:column; align-items:flex-start; padding:1.5rem; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.cms-cards article h3 { margin:0; }
+.cms-cards article p { color:var(--soft); font-size:.9rem; }
+.cms-cards article a { margin-top:auto; font-weight:650; font-size:.85rem; }
+.cms-note { padding:1.25rem 0; max-width:65ch; color:var(--soft); }
+.cms-note h2 { font-size:1rem; }
+.cms-footer { margin-top:auto; padding:1rem 2rem; border-top:1px solid var(--line); color:var(--soft); font-size:.75rem; }
+.cms-shell .admin-form { max-width:58rem; }
+.cms-shell .settings-group { background:var(--surface); border-radius:10px; padding:1.25rem; }
+.cms-shell .announcement-admin-list li { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.25rem; }
+.cms-menu { display:none; }
+@media(max-width:900px) {
+ .cms-shell { grid-template-columns:1fr; }
+ .cms-sidebar { position:relative; height:auto; padding:1rem 1.25rem; display:grid; grid-template-columns:1fr auto; gap:.5rem; border-right:0; border-bottom:1px solid var(--line); }
+ .cms-brand { padding:0; max-width:20rem; }
+ .cms-menu { display:block; align-self:center; }
+ .cms-navigation,.cms-sidebar-bottom { display:none; }
+ .cms-navigation.is-open { display:grid; grid-column:1/-1; }
+ .cms-sidebar:has(.is-open) .cms-sidebar-bottom { display:grid; grid-column:1/-1; }
+ .cms-topbar { padding:1rem 1.25rem; }
+}
+@media(max-width:550px) { .cms-cards { grid-template-columns:1fr; } .cms-admin-label { display:none; } .cms-quick .actions { align-items:stretch; flex-direction:column; width:100%; } }

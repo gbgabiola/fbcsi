@@ -25,7 +25,7 @@ Set the values in `.env.example` in `.env.local` or your hosting environment:
 - `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` for sign-in protection. Authorize the website hostname in Turnstile.
 - `SITE_URL` for the production HTTPS address.
 
-Manage contact details, welcome content, church information and weekly gatherings at `/admin`; manage announcements at `/admin/announcements` calendar events at `/admin/events` and recorded messages at `/admin/sermons`. Schedule and expiry times use Philippine time. Download or check private JSON content exports at `/admin/export`.
+Manage contact details, welcome content, church information and weekly gatherings at `/admin/settings`; manage announcements at `/admin/announcements` calendar events at `/admin/events` and recorded messages at `/admin/sermons`. Schedule and expiry times use Philippine time. Download or check private JSON content exports at `/admin/export`.
 
 ## Commands
 

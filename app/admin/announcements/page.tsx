@@ -17,7 +17,7 @@ export default async function AnnouncementsPage({ searchParams }: { searchParams
     <main id="main" className="wrap section">
       <div className="admin-panel">
         <h1>Announcements</h1>
-        <div className="actions"><Link className="button" href="/admin/announcements/new">New announcement</Link><Link href="/admin">Church settings</Link></div>
+        <div className="actions"><Link className="button" href="/admin/announcements/new">New announcement</Link><Link href="/admin/settings">Church settings</Link></div>
         <form className="announcement-filter" method="get">
           <label htmlFor="announcement-status">Status</label>
           <select id="announcement-status" name="status" defaultValue={filter}>
