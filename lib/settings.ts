@@ -10,6 +10,7 @@ export function settingsDatabase() {
 }
 
 export async function readSettings() {
+  if (!process.env.DATABASE_URL && process.env.NODE_ENV === "development" && process.env.DEV_ADMIN_BYPASS === "true" && !process.env.VERCEL) return { values: defaultSettings, revision: 0 };
   const sql = settingsDatabase();
   const rows = await sql`select "values", revision from public.church_settings where singleton = true`;
   if (!rows[0]) throw new Error("Settings have not been initialized");
