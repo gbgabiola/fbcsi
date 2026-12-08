@@ -14,8 +14,8 @@ export async function createAuthentication() {
       allowLocalAdmin(process.env, (await headers()).get("host"))) {
     return {
       async access() { return "granted"; },
-      async requestCode(_email: string, _token: string) { return { error: { code: "local_development" } }; },
-      async verifyCode(_email: string, _code: string, _token: string) { return { error: { code: "local_development" }, isAdministrator: false }; },
+      async requestCode(_email: string, _token: string) { return { error: { code: "local_development", status: 400 } }; },
+      async verifyCode(_email: string, _code: string, _token: string) { return { error: { code: "local_development", status: 400 }, isAdministrator: false }; },
       async signOut() { return { error: null }; },
     };
   }
