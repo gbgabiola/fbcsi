@@ -1,13 +1,9 @@
 "use client";
-import {
-  useRef,
-  useState,
-  type TextareaHTMLAttributes,
-  type ChangeEvent,
-} from "react";
+import { useId, useRef, useState, type TextareaHTMLAttributes } from "react";
 import { FormattedText } from "../formatted-text";
 type Props = TextareaHTMLAttributes<HTMLTextAreaElement>;
 export function FormattingTextarea(props: Props) {
+  const tabId = useId();
   const ref = useRef<HTMLTextAreaElement>(null);
   const [local, setLocal] = useState(String(props.defaultValue || ""));
   const [preview, setPreview] = useState(false);
@@ -51,52 +47,95 @@ export function FormattingTextarea(props: Props) {
   return (
     <div className="formatting-editor">
       <div
-        className="formatting-toolbar"
-        role="group"
-        aria-label="Text formatting"
+        className="formatting-tabs"
+        role="tablist"
+        aria-label="Editor mode"
+        onKeyDown={(event) => {
+          const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+          if (!keys.includes(event.key)) return;
+          event.preventDefault();
+          const next =
+            event.key === "Home"
+              ? false
+              : event.key === "End"
+                ? true
+                : !preview;
+          setPreview(next);
+          const tabs =
+            event.currentTarget.querySelectorAll<HTMLButtonElement>(
+              '[role="tab"]',
+            );
+          tabs[next ? 1 : 0]?.focus();
+        }}
       >
-        {(
-          [
-            ["Bold", "**", "**", false],
-            ["Italic", "*", "*", false],
-            ["Heading", "## ", "", true],
-            ["Bullets", "- ", "", true],
-            ["Numbered list", "1. ", "", true],
-            ["Quote", "> ", "", true],
-            ["Link", "[", "](https://example.com)", false],
-          ] as const
-        ).map(([label, before, after, line]) => (
+        {(["Write", "Preview"] as const).map((label, index) => (
           <button
             key={label}
             type="button"
-            disabled={props.disabled || preview}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => apply(before, after, line)}
+            role="tab"
+            id={tabId + "-tab-" + index}
+            aria-controls={tabId + "-panel-" + index}
+            aria-selected={preview === (index === 1)}
+            tabIndex={preview === (index === 1) ? 0 : -1}
+            onClick={() => setPreview(index === 1)}
           >
             {label}
           </button>
         ))}
-        <button
-          type="button"
-          aria-pressed={preview}
-          onClick={() => setPreview(!preview)}
-        >
-          {preview ? "Edit text" : "Preview"}
-        </button>
       </div>
-      <textarea
-        {...props}
-        ref={ref}
-        value={text}
-        defaultValue={undefined}
+      <div
+        role="tabpanel"
+        id={tabId + "-panel-0"}
+        aria-labelledby={tabId + "-tab-0"}
         hidden={preview}
-        onChange={(event) => {
-          setLocal(event.target.value);
-          props.onChange?.(event);
-        }}
-      />
+      >
+        <div
+          className="formatting-toolbar"
+          role="group"
+          aria-label="Text formatting"
+        >
+          {(
+            [
+              ["Bold", "**", "**", false],
+              ["Italic", "*", "*", false],
+              ["Heading", "## ", "", true],
+              ["Bullets", "- ", "", true],
+              ["Numbered list", "1. ", "", true],
+              ["Quote", "> ", "", true],
+              ["Link", "[", "](https://example.com)", false],
+            ] as const
+          ).map(([label, before, after, line]) => (
+            <button
+              key={label}
+              type="button"
+              disabled={props.disabled || preview}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => apply(before, after, line)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <textarea
+          {...props}
+          ref={ref}
+          value={text}
+          defaultValue={undefined}
+          hidden={preview}
+          onChange={(event) => {
+            setLocal(event.target.value);
+            props.onChange?.(event);
+          }}
+        />
+      </div>
       {preview && (
-        <div className="formatting-preview">
+        <div
+          className="formatting-preview"
+          role="tabpanel"
+          id={tabId + "-panel-1"}
+          aria-labelledby={tabId + "-tab-1"}
+          tabIndex={0}
+        >
           <FormattedText>
             {text || "Your formatted content will appear here."}
           </FormattedText>
