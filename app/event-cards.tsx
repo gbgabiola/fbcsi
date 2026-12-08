@@ -1,4 +1,5 @@
 "use client";
+import { FormattedText } from "./formatted-text";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -73,7 +74,7 @@ export function EventCards({
             (Philippine time)
           </p>
           <p>{item.location}</p>
-          <p className="announcement-body">{item.description}</p>
+          <FormattedText>{item.description}</FormattedText>
           {item.recurrence === "weekly" && <p>Part of a weekly series.</p>}
           <a
             className="text-link"

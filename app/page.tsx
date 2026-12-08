@@ -1,3 +1,4 @@
+import { FormattedText } from "./formatted-text";
 import { BaptistBeliefs } from "./baptist-beliefs";
 import { ChurchStory, ChurchStatement } from "./church-content";
 import { publicSettings } from "../lib/settings";
@@ -62,7 +63,7 @@ export default async function Home() {
         <div className="wrap hero-inner">
           <p className="hero-location">{settings.village}, {settings.locality}, {settings.region}</p>
           <h1 id="welcome-title">{settings.welcomeTitle}</h1>
-          <p className="hero-description">{settings.welcomeText}</p>
+          <FormattedText className="hero-description">{settings.welcomeText}</FormattedText>
           <ul className="sunday-schedule" aria-label="Sunday service times in Philippine time">
             {sundaySchedule.map(({ gathering, start }, index) => (
               <li key={index}>

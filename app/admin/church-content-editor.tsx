@@ -1,4 +1,5 @@
 "use client";
+import { FormattingTextarea } from "./formatting-textarea";
 import { useState } from "react";
 import {
   churchContentFields,
@@ -27,7 +28,7 @@ export function ChurchContentEditor({
       {churchContentFields.map(([key, label, help]) => (
         <div className="settings-field" key={key}>
           <label htmlFor={key}>{label}</label>
-          <textarea
+          <FormattingTextarea
             id={key}
             name={key}
             value={draft[key]}
@@ -37,7 +38,7 @@ export function ChurchContentEditor({
             aria-describedby={key + "-help"}
           />
           <p id={key + "-help"}>
-            {help} Up to 5,000 characters; formatting is plain text.
+            {help} Up to 5,000 characters; use the toolbar to format your content.
           </p>
         </div>
       ))}

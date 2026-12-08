@@ -1,4 +1,6 @@
 "use client";
+import { FormattedText } from "../../formatted-text";
+import { FormattingTextarea } from "../formatting-textarea";
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
@@ -87,7 +89,7 @@ export function SermonForm({
         </div>
         <div className="settings-field">
           <label htmlFor="sermon-description">Message description</label>
-          <textarea
+          <FormattingTextarea
             id="sermon-description"
             name="description"
             rows={7}
@@ -131,7 +133,7 @@ export function SermonForm({
               title={draft.title || "Message recording"}
             />
           )}
-          <p className="announcement-body">{draft.description}</p>
+          <FormattedText>{draft.description}</FormattedText>
         </article>
       </details>
       <p role="status">
