@@ -9,6 +9,7 @@ export type SettingsState = { message: string; saved: boolean; revision?: number
 export async function saveSettings(_state: SettingsState, form: FormData): Promise<SettingsState> {
   const authentication = await createAuthentication();
   if (!authentication || await authentication.access() !== "granted") return { message: "Administrator access is required.", saved: false };
+  if (!process.env.DATABASE_URL && process.env.NODE_ENV === "development") return { message: "Local preview: connect a test database to save changes.", saved: false };
   let values;
   try { values = validateSettings(form); } catch (error) {
     return { message: error instanceof Error ? error.message : "Check the settings and try again.", saved: false };

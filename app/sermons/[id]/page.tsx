@@ -1,3 +1,4 @@
+import { FormattedText } from "../../formatted-text";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -69,7 +70,7 @@ export default async function SermonPage({
         title={sermon.title}
       />
       <h2>About this message</h2>
-      <p className="announcement-body">{sermon.description}</p>
+      <FormattedText>{sermon.description}</FormattedText>
     </main>
   );
 }

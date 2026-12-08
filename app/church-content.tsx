@@ -1,3 +1,4 @@
+import { FormattedText } from "./formatted-text";
 import type { ChurchContentValues } from "../lib/church-content";
 export function ChurchStory({ content }: { content: ChurchContentValues }) {
   if (!content.aboutText && !content.ministriesText) return null;
@@ -9,12 +10,12 @@ export function ChurchStory({ content }: { content: ChurchContentValues }) {
     >
       <h2 id="about-title">Our church</h2>
       {content.aboutText && (
-        <p className="announcement-body">{content.aboutText}</p>
+        <FormattedText>{content.aboutText}</FormattedText>
       )}
       {content.ministriesText && (
         <>
           <h3>Ministries and outreach</h3>
-          <p className="announcement-body">{content.ministriesText}</p>
+          <FormattedText>{content.ministriesText}</FormattedText>
         </>
       )}
     </section>
@@ -30,7 +31,7 @@ export function ChurchStatement({ text }: { text: string }) {
     >
       <div className="wrap">
         <h2 id="beliefs-title">Our statement of faith</h2>
-        <p className="announcement-body church-statement">{text}</p>
+        <FormattedText>{text}</FormattedText>
       </div>
     </section>
   );

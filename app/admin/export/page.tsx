@@ -30,7 +30,7 @@ export default async function ExportPage() {
         <ExportDownload />
         <ExportFileCheck />
         <p>
-          <Link href="/admin">Back to church settings</Link>
+          <Link href="/admin/settings">Back to church settings</Link>
         </p>
       </div>
     </main>

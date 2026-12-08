@@ -1,4 +1,6 @@
 "use client";
+import { FormattedText } from "../../formatted-text";
+import { FormattingTextarea } from "../formatting-textarea";
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
@@ -54,7 +56,7 @@ export function EventForm({
         </div>
         <div className="settings-field">
           <label htmlFor="event-description">Event details</label>
-          <textarea
+          <FormattingTextarea
             id="event-description"
             name="description"
             maxLength={3000}
@@ -180,7 +182,7 @@ export function EventForm({
             {draft.startsAt.replace("T", " ")} –{" "}
             {draft.endsAt.replace("T", " ")} (Philippine time)
           </p>
-          <p className="announcement-body">{draft.description}</p>
+          <FormattedText>{draft.description}</FormattedText>
         </article>
       </details>
       <p>

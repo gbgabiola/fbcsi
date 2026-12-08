@@ -1,4 +1,5 @@
 "use client";
+import { FormattedText } from "./formatted-text";
 
 import { useEffect, useState } from "react";
 import { visibleAnnouncements, type PublicAnnouncement } from "../lib/announcement-fields";
@@ -26,7 +27,7 @@ export function AnnouncementFeed({ items, initialNow }: { items: PublicAnnouncem
           <article className="announcement-card" key={item.id}>
             <time dateTime={item.publishedAt}>{new Intl.DateTimeFormat("en-PH", { dateStyle: "long", timeZone: "Asia/Manila" }).format(new Date(item.publishedAt))}</time>
             <h3>{item.title}</h3>
-            <p className="announcement-body">{item.body}</p>
+            <FormattedText>{item.body}</FormattedText>
           </article>
         ))}
       </div>

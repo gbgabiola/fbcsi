@@ -1,4 +1,6 @@
 "use client";
+import { FormattedText } from "../../formatted-text";
+import { FormattingTextarea } from "../formatting-textarea";
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
@@ -25,7 +27,7 @@ export function AnnouncementForm({ announcement, notice = "" }: { announcement: 
         </div>
         <div className="settings-field">
           <label htmlFor="announcement-body">Announcement text</label>
-          <textarea id="announcement-body" name="body" value={draft.body} rows={8} maxLength={5000} required onChange={(event) => setDraft({ ...draft, body: event.target.value })} />
+          <FormattingTextarea id="announcement-body" name="body" value={draft.body} rows={8} maxLength={5000} required onChange={(event) => setDraft({ ...draft, body: event.target.value })} />
         </div>
         <div className="settings-field">
           <label htmlFor="announcement-expiry">Expiry date and time (optional)</label>
@@ -37,7 +39,7 @@ export function AnnouncementForm({ announcement, notice = "" }: { announcement: 
         <summary>Preview current edits</summary>
         <article className="announcement-card">
           <h2>{draft.title || "Announcement title"}</h2>
-          <p className="announcement-body">{draft.body || "Your announcement text will appear here."}</p>
+          <FormattedText>{draft.body || "Your announcement text will appear here."}</FormattedText>
         </article>
       </details>
       <p role="status">{state.message || notice}{dirty ? " You have unsaved changes." : ""}</p>

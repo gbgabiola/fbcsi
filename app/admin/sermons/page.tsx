@@ -40,7 +40,7 @@ export default async function SermonManagement({
             New message
           </Link>
           <Link href="/sermons">Public library</Link>
-          <Link href="/admin">Church settings</Link>
+          <Link href="/admin/settings">Church settings</Link>
         </div>
         <form className="admin-form" method="get">
           <div className="settings-field">

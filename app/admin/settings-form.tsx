@@ -1,4 +1,5 @@
 "use client";
+import { FormattingTextarea } from "./formatting-textarea";
 
 import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 import { settingFields, type Settings } from "../../lib/settings-fields";
@@ -48,7 +49,7 @@ export function SettingsForm({ values, revision }: { values: Settings; revision:
             <div key={key} className="settings-field">
               <label htmlFor={key}>{label}</label>
               {key === "welcomeText" ? (
-                <textarea id={key} name={key} defaultValue={values[key]} maxLength={500} rows={4} required />
+                <FormattingTextarea id={key} name={key} defaultValue={values[key]} maxLength={500} rows={4} required />
               ) : (
                 <input
                   id={key}

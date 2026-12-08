@@ -43,7 +43,7 @@ export default async function EventManagement({
             New event
           </Link>
           <Link href="/events">Public calendar</Link>
-          <Link href="/admin">Church settings</Link>
+          <Link href="/admin/settings">Church settings</Link>
         </div>
         <form className="announcement-filter" method="get">
           <label htmlFor="event-status">Status</label>
