@@ -10,3 +10,7 @@ supabase/.temp/
 .open-next/
 .wrangler/
 .dev.vars*
+
+.next-browser/
+test-results/
+playwright-report/
