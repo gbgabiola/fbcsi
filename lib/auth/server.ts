@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { allowLocalAdmin } from "./local-admin";
 import { isAdministrator } from "./authorization";
 import { createNeonAuth } from "@neon/auth/next/server";
 
@@ -8,6 +10,15 @@ type OtpMethods = {
 };
 
 export async function createAuthentication() {
+  if (process.env.NODE_ENV === "development" && process.env.DEV_ADMIN_BYPASS === "true" && !process.env.VERCEL &&
+      allowLocalAdmin(process.env, (await headers()).get("host"))) {
+    return {
+      async access() { return "granted"; },
+      async requestCode(_email: string, _token: string) { return { error: { code: "local_development" } }; },
+      async verifyCode(_email: string, _code: string, _token: string) { return { error: { code: "local_development" }, isAdministrator: false }; },
+      async signOut() { return { error: null }; },
+    };
+  }
   const baseUrl = process.env.NEON_AUTH_BASE_URL;
   const secret = process.env.NEON_AUTH_COOKIE_SECRET;
   const adminId = process.env.NEON_ADMIN_USER_ID;
