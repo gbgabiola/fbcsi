@@ -33,6 +33,8 @@ Manage contact details, welcome content, church information and weekly gathering
 npm run typecheck
 npm run build
 npm test
+npx playwright install chromium
+npm run test:browser
 ```
 
 Vercel deploys `main` and provides pull request previews. Version tags and GitHub Releases are published through Release Please.
