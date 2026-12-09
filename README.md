@@ -1,6 +1,6 @@
 # Fundamental Baptist Church · San Isidro
 
-[![README views](https://hits.sh/github.com/gbgabiola/fbcsi.svg?label=README%20views&color=552146&labelColor=32142e)](https://hits.sh/github.com/gbgabiola/fbcsi/)
+[![Repo Views](https://hits.sh/github.com/gbgabiola/fbcsi.svg?label=Repo%20Views&color=552146&labelColor=32142e)](https://hits.sh/github.com/gbgabiola/fbcsi/)
 
 Church website built with Next.js, TypeScript and Neon. Hosted on [Vercel](https://fbcsi.vercel.app/) with email-code access for one administrator.
 
