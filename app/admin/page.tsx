@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { createAuthentication } from "../../lib/auth/server";
+import { requireAdministrator } from "./require-administrator";
 export const metadata: Metadata = {
   title: "Dashboard",
   robots: { index: false, follow: false },
@@ -40,8 +39,7 @@ const sections = [
   },
 ];
 export default async function Dashboard() {
-  const auth = await createAuthentication();
-  if (!auth || (await auth.access()) !== "granted") redirect("/sign-in");
+  await requireAdministrator();
   return (
     <main id="main" className="wrap section">
       <div className="admin-panel">

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
 import { philippineDate } from "../../../../lib/sermon-fields";
-import { requireSermonAdministrator } from "../access";
+import { requireAdministrator } from "../../require-administrator";
 import { SermonForm } from "../sermon-form";
 export const metadata: Metadata = {
   title: "New message",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 export default async function NewSermon() {
-  await requireSermonAdministrator();
+  await requireAdministrator();
   return (
     <main id="main" className="wrap section">
       <div className="admin-panel">

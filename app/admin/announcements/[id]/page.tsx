@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readAnnouncement } from "../../../../lib/announcements";
-import { requireAnnouncementAdministrator } from "../access";
+import { requireAdministrator } from "../../require-administrator";
 import { AnnouncementForm } from "../announcement-form";
 
 export const metadata: Metadata = { title: "Edit announcement", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function EditAnnouncementPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
-  await requireAnnouncementAdministrator();
+  await requireAdministrator();
   const { id } = await params;
   const announcement = await readAnnouncement(id);
   if (!announcement) notFound();

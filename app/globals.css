@@ -367,7 +367,6 @@ button:disabled { opacity: .65; cursor: wait; }
 
 .announcement-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .announcement-card { min-width: 0; border: 1px solid var(--line); padding: 1.25rem; background: var(--surface); overflow-wrap: anywhere; }
-.announcement-body { white-space: pre-wrap; overflow-wrap: anywhere; }
 .announcement-card time { color: var(--soft); font-size: .9rem; }
 .announcement-preview { margin: 1rem 0; }
 .announcement-preview summary { cursor: pointer; font-weight: 650; margin-bottom: .75rem; }
@@ -398,7 +397,7 @@ button:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 980px) { .sermon-list { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 650px) { .sermon-list { grid-template-columns: 1fr; } }
 
-.church-story .announcement-body, .church-statement { max-width: 70ch; }
+.church-story .formatted-content, .beliefs-section .formatted-content { max-width: 70ch; }
 
 /* Administration workspace */
 body:has(.cms-shell) > .site-header, body:has(.cms-shell) > .footer-shell { display:none; }

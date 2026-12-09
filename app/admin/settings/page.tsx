@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { redirect } from "next/navigation";
-import { createAuthentication } from "../../../lib/auth/server";
-import { signOut } from "../actions";
+import { requireAdministrator } from "../require-administrator";
 import { readSettings } from "../../../lib/settings";
 import { SettingsForm } from "../settings-form";
 
@@ -13,9 +10,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  const authentication = await createAuthentication();
-  if (!authentication || (await authentication.access()) !== "granted")
-    redirect("/sign-in");
+  await requireAdministrator();
 
   let settings;
   try {
@@ -39,11 +34,6 @@ export default async function AdminPage() {
             Church settings are temporarily unavailable. Try again later.
           </p>
         )}
-        <form className="sign-out" action={signOut}>
-          <button className="secondary-button" type="submit">
-            Sign out
-          </button>
-        </form>
       </div>
     </main>
   );

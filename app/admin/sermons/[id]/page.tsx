@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readSermon } from "../../../../lib/sermons";
-import { requireSermonAdministrator } from "../access";
+import { requireAdministrator } from "../../require-administrator";
 import { SermonForm } from "../sermon-form";
 export const metadata: Metadata = {
   title: "Edit message",
@@ -15,7 +15,7 @@ export default async function EditSermon({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ saved?: string }>;
 }) {
-  await requireSermonAdministrator();
+  await requireAdministrator();
   const { id } = await params;
   const sermon = await readSermon(id);
   if (!sermon) notFound();

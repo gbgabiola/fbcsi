@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listAdminSermons } from "../../../lib/sermons";
 import { sermonSearchTerm } from "../../../lib/sermon-fields";
-import { requireSermonAdministrator } from "./access";
+import { requireAdministrator } from "../require-administrator";
 export const metadata: Metadata = {
   title: "Manage sermons",
   robots: { index: false, follow: false },
@@ -13,7 +13,7 @@ export default async function SermonManagement({
 }: {
   searchParams: Promise<{ q?: string; status?: string; page?: string }>;
 }) {
-  await requireSermonAdministrator();
+  await requireAdministrator();
   const params = await searchParams;
   const query = sermonSearchTerm(params.q);
   const filter = ["draft", "published", "archived"].includes(
