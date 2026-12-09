@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listEvents } from "../../../lib/events";
-import { requireEventAdministrator } from "./access";
+import { requireAdministrator } from "../require-administrator";
 export const metadata: Metadata = {
   title: "Manage events",
   robots: { index: false, follow: false },
@@ -12,7 +12,7 @@ export default async function EventManagement({
 }: {
   searchParams: Promise<{ page?: string; status?: string }>;
 }) {
-  await requireEventAdministrator();
+  await requireAdministrator();
   const params = await searchParams;
   const page = Math.min(
     10000,

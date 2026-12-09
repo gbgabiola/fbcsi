@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readEvent } from "../../../../lib/events";
-import { requireEventAdministrator } from "../access";
+import { requireAdministrator } from "../../require-administrator";
 import { EventForm } from "../event-form";
 export const metadata: Metadata = {
   title: "Edit event",
@@ -15,7 +15,7 @@ export default async function EditEvent({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ saved?: string }>;
 }) {
-  await requireEventAdministrator();
+  await requireAdministrator();
   const { id } = await params;
   const event = await readEvent(id);
   if (!event) notFound();

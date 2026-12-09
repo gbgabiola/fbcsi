@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
-import { requireEventAdministrator } from "../access";
+import { requireAdministrator } from "../../require-administrator";
 import { EventForm } from "../event-form";
 export const metadata: Metadata = {
   title: "New event",
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 export default async function NewEvent() {
-  await requireEventAdministrator();
+  await requireAdministrator();
   return (
     <main id="main" className="wrap section">
       <div className="admin-panel">

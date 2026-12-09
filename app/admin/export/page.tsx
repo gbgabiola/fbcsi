@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { createAuthentication } from "../../../lib/auth/server";
+import { requireAdministrator } from "../require-administrator";
 import { ExportFileCheck } from "./export-file-check";
 import { ExportDownload } from "./export-download";
 export const metadata: Metadata = {
@@ -10,9 +9,7 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 export default async function ExportPage() {
-  const authentication = await createAuthentication();
-  if (!authentication || (await authentication.access()) !== "granted")
-    redirect("/sign-in");
+  await requireAdministrator();
   return (
     <main id="main" className="wrap section">
       <div className="admin-panel">

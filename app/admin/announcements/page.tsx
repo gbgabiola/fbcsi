@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listAnnouncements } from "../../../lib/announcements";
-import { requireAnnouncementAdministrator } from "./access";
+import { requireAdministrator } from "../require-administrator";
 
 export const metadata: Metadata = { title: "Manage announcements", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AnnouncementsPage({ searchParams }: { searchParams: Promise<{ page?: string; status?: string }> }) {
-  await requireAnnouncementAdministrator();
+  await requireAdministrator();
   const params = await searchParams;
   const page = Math.min(10000, Math.max(1, Number.parseInt(params.page || "1", 10) || 1));
   const filter = ["draft", "published", "archived", "expired"].includes(params.status || "") ? params.status! : "all";
