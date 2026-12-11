@@ -6,8 +6,23 @@ test("administrator navigation works at desktop and mobile widths", async ({
   await expect(
     page.getByRole("heading", { name: "Dashboard", exact: true }),
   ).toBeVisible();
-  if (testInfo.project.name === "mobile")
-    await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await page.screenshot({
+    path: testInfo.outputPath("admin-dashboard.png"),
+    fullPage: true,
+  });
+  if (testInfo.project.name === "mobile") {
+    const trigger = page.getByRole("button", { name: "Menu", exact: true });
+    await trigger.click();
+    await expect(
+      page.getByRole("dialog", { name: "Admin menu" }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("dialog", { name: "Admin menu" }),
+    ).not.toBeVisible();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+  }
   await page
     .getByRole("navigation", { name: "Administration", exact: true })
     .getByRole("link", { name: "Church settings", exact: true })
