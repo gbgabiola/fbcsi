@@ -112,7 +112,7 @@ export default async function Home() {
       <UpcomingEvents items={eventOccurrences(events).slice(0, 6)} initialNow={Date.now()} />
       <AnnouncementFeed items={announcements} initialNow={Date.now()} />
       <RecentSermons items={sermons.items.slice(0, 3)} />
-      <ChurchUpdates facebook={settings.facebook} />
+      <ChurchUpdates facebook={settings.facebook} posts={settings.facebookPosts} />
       {settings.statementOfFaith ? (
         <ChurchStatement text={settings.statementOfFaith} />
       ) : (

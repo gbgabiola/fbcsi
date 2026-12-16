@@ -1,5 +1,6 @@
 import { churchContentFields, churchContentFromForm } from "./church-content";
 import { scheduleFromForm, validateWeeklySchedule } from "./schedule";
+import { facebookPostsFromForm, validateFacebookPosts } from "./facebook-posts";
 import { neon } from "@neondatabase/serverless";
 import { unstable_cache } from "next/cache";
 import { defaultSettings, settingFields, type Settings } from "./settings-fields";
@@ -16,13 +17,14 @@ export async function readSettings() {
   if (!rows[0]) throw new Error("Settings have not been initialized");
   const values = { ...defaultSettings, ...rows[0].values } as Settings;
   values.weeklySchedule = validateWeeklySchedule(values.weeklySchedule);
+  values.facebookPosts = validateFacebookPosts(values.facebookPosts);
   return { values, revision: Number(rows[0].revision) };
 }
 
 export const publicSettings = unstable_cache(async () => {
   if (!process.env.DATABASE_URL) return defaultSettings;
   return (await readSettings()).values;
-}, ["church-settings-v3"], { revalidate: 300 });
+}, ["church-settings-v4"], { revalidate: 300 });
 
 export function validateSettings(form: FormData): Settings {
   const settings = { ...defaultSettings, ...churchContentFromForm(form) };
@@ -46,5 +48,6 @@ export function validateSettings(form: FormData): Settings {
     settings[key] = value;
   }
   settings.weeklySchedule = scheduleFromForm(form);
+  settings.facebookPosts = facebookPostsFromForm(form);
   return settings;
 }

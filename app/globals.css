@@ -336,6 +336,7 @@ button:disabled { opacity: .65; cursor: wait; }
 .facebook-posts h3 { font-size: 1.35rem; }
 .facebook-post-frame { min-height: 540px; background: var(--cream); }
 .facebook-post-frame iframe { display: block; max-width: 100%; border: 0; }
+.facebook-post-note { margin: 0; color: var(--soft); font-size: .85rem; }
 
 @media (max-width: 980px) {
   .facebook-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }

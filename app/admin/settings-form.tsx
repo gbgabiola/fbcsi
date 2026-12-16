@@ -7,6 +7,7 @@ import { settingsDraftSignature } from "../../lib/settings-draft";
 import { saveSettings } from "./settings-actions";
 import { ChurchContentEditor } from "./church-content-editor";
 import { ScheduleEditor } from "./schedule-editor";
+import { FacebookPostsEditor } from "./facebook-posts-editor";
 import { useUnsavedChanges } from "./use-unsaved-changes";
 
 const groups = [
@@ -67,6 +68,7 @@ export function SettingsForm({ values, revision }: { values: Settings; revision:
       ))}
       <ChurchContentEditor values={values} disabled={pending} />
       <ScheduleEditor entries={values.weeklySchedule} disabled={pending} onChange={refreshDirty} />
+      <FacebookPostsEditor posts={values.facebookPosts} disabled={pending} onChange={refreshDirty} />
       <p role="status">{state.message}{dirty ? " You have unpublished changes." : ""}</p>
       <button className="button" type="submit" disabled={pending}>{pending ? "Publishing…" : "Publish settings"}</button>
     </form>

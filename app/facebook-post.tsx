@@ -28,6 +28,7 @@ export function FacebookPost({ title, url }: { title: string; url: string }) {
           width={width}
           height={frameHeight}
           loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
       )}
