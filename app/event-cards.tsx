@@ -1,26 +1,19 @@
-"use client";
 import { FormattedText } from "./formatted-text";
+import { VisibleUntil } from "./visible-until";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import type { EventOccurrence } from "../lib/event-fields";
 
 export function EventCards({
   items,
-  initialNow,
+  now,
   headingLevel = 3,
 }: {
   items: EventOccurrence[];
-  initialNow: number;
+  now: number;
   headingLevel?: 2 | 3;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
-  const [now, setNow] = useState(initialNow);
-  useEffect(() => {
-    setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), 60000);
-    return () => clearInterval(timer);
-  }, []);
   const visible = items.filter((item) => Date.parse(item.occurrenceEnd) > now);
   if (!visible.length)
     return (
@@ -44,58 +37,57 @@ export function EventCards({
   return (
     <div className="event-list">
       {visible.map((item) => (
-        <article
-          className="announcement-card event-card"
-          key={`${item.id}-${item.occurrenceDate}`}
-        >
-          <p>
-            <time dateTime={item.occurrenceStart}>
-              {date.format(new Date(item.occurrenceStart))}
-            </time>
-          </p>
-          <Heading className="event-title">{item.title}</Heading>
-          {item.status === "cancelled" && (
-            <p className="event-cancelled">
-              <strong>Cancelled</strong>
+        <VisibleUntil key={`${item.id}-${item.occurrenceDate}`} until={item.occurrenceEnd}>
+          <article className="announcement-card event-card">
+            <p>
+              <time dateTime={item.occurrenceStart}>
+                {date.format(new Date(item.occurrenceStart))}
+              </time>
             </p>
-          )}
-          <p>
-            <time dateTime={item.occurrenceStart}>
-              {time.format(new Date(item.occurrenceStart))}
-            </time>{" "}
-            –{" "}
-            <time dateTime={item.occurrenceEnd}>
-              {date.format(new Date(item.occurrenceEnd)) !==
-              date.format(new Date(item.occurrenceStart))
-                ? date.format(new Date(item.occurrenceEnd)) + ", "
-                : ""}
-              {time.format(new Date(item.occurrenceEnd))}
-            </time>{" "}
-            (Philippine time)
-          </p>
-          <p>{item.location}</p>
-          <FormattedText>{item.description}</FormattedText>
-          {item.recurrence === "weekly" && <p>Part of a weekly series.</p>}
-          <a
-            className="text-link"
-            href={`/events/calendar.ics?event=${item.id}&date=${item.occurrenceDate}`}
-            download
-          >
-            {item.status === "cancelled"
-              ? "Download cancellation"
-              : "Add to calendar"}
-          </a>
-        </article>
+            <Heading className="event-title">{item.title}</Heading>
+            {item.status === "cancelled" && (
+              <p className="event-cancelled">
+                <strong>Cancelled</strong>
+              </p>
+            )}
+            <p>
+              <time dateTime={item.occurrenceStart}>
+                {time.format(new Date(item.occurrenceStart))}
+              </time>{" "}
+              –{" "}
+              <time dateTime={item.occurrenceEnd}>
+                {date.format(new Date(item.occurrenceEnd)) !==
+                date.format(new Date(item.occurrenceStart))
+                  ? date.format(new Date(item.occurrenceEnd)) + ", "
+                  : ""}
+                {time.format(new Date(item.occurrenceEnd))}
+              </time>{" "}
+              (Philippine time)
+            </p>
+            <p>{item.location}</p>
+            <FormattedText>{item.description}</FormattedText>
+            {item.recurrence === "weekly" && <p>Part of a weekly series.</p>}
+            <a
+              className="text-link"
+              href={`/events/calendar.ics?event=${item.id}&date=${item.occurrenceDate}`}
+              download
+            >
+              {item.status === "cancelled"
+                ? "Download cancellation"
+                : "Add to calendar"}
+            </a>
+          </article>
+        </VisibleUntil>
       ))}
     </div>
   );
 }
 export function UpcomingEvents({
   items,
-  initialNow,
+  now,
 }: {
   items: EventOccurrence[];
-  initialNow: number;
+  now: number;
 }) {
   if (!items.length) return null;
   return (
@@ -105,7 +97,7 @@ export function UpcomingEvents({
       aria-labelledby="events-title"
     >
       <h2 id="events-title">Upcoming events</h2>
-      <EventCards items={items} initialNow={initialNow} />
+      <EventCards items={items} now={now} />
       <p>
         <Link className="text-link" href="/events">
           View the church calendar

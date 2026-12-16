@@ -12,7 +12,7 @@ export const churchContentFields = [
   [
     "statementOfFaith",
     "Approved statement of faith",
-    "Publish only a statement approved by the church. Leave blank to retain the general Fundamental Baptist background.",
+    "Publish only a statement approved by the church. Leave blank to keep showing the general Fundamental Baptist beliefs, which are labeled as general background rather than this church’s statement.",
   ],
 ] as const;
 export type ChurchContentKey = (typeof churchContentFields)[number][0];

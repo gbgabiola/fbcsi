@@ -1,6 +1,7 @@
 import { churchContentFields } from "./church-content";
 import { defaultWeeklySchedule, type ScheduleEntry } from "./schedule";
 import { church, churchContact } from "./church";
+import { defaultFacebookPosts, type FacebookPostLink } from "./facebook-posts";
 
 export const settingFields = [
   ...churchContentFields.map(([key, label]) => [key, label, ""] as const),
@@ -19,8 +20,9 @@ export const settingFields = [
 ] as const;
 
 export type SettingKey = typeof settingFields[number][0];
-export type Settings = Record<SettingKey, string> & { weeklySchedule: ScheduleEntry[] };
+export type Settings = Record<SettingKey, string> & { weeklySchedule: ScheduleEntry[]; facebookPosts: FacebookPostLink[] };
 export const defaultSettings: Settings = {
   ...Object.fromEntries(settingFields.map(([key, , value]) => [key, value])) as Record<SettingKey, string>,
   weeklySchedule: defaultWeeklySchedule,
+  facebookPosts: defaultFacebookPosts,
 };

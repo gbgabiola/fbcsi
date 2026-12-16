@@ -1,6 +1,15 @@
 import type { MetadataRoute } from "next";
 import { church } from "../lib/church";
+import { publicSermonSitemap } from "../lib/sermons";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: new URL("/", church.url).href }, { url: new URL("/events", church.url).href }, { url: new URL("/sermons", church.url).href }];
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages: MetadataRoute.Sitemap = ["/", "/events", "/sermons"].map((path) => ({ url: new URL(path, church.url).href }));
+  try {
+    const sermons = await publicSermonSitemap();
+    return [...pages, ...sermons.map(({ id, updatedAt }) => ({ url: new URL(`/sermons/${id}`, church.url).href, lastModified: updatedAt }))];
+  } catch {
+    return pages;
+  }
 }

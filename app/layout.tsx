@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { church } from "../lib/church";
+import { logoImage } from "../lib/page-metadata";
 import { telephoneHref } from "../lib/contact";
 import { FooterIcon } from "./footer-icon";
 import { themeScript } from "./theme";
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
     template: "%s | Fundamental Baptist Church",
   },
   description: church.description,
+  openGraph: { type: "website", locale: "en_PH", siteName: church.name, images: [logoImage] },
+  twitter: { card: "summary" },
 };
 
 function Brand() {
@@ -46,7 +49,7 @@ const footerLinks = [
   {
     heading: "Explore",
     links: [
-      { label: "Latest updates", href: "/#updates" },
+      { label: "Facebook updates", href: "/#updates" },
       { label: "Church events", href: "/events" },
       { label: "Sermon library", href: "/sermons" },
       { label: "Bible guide", href: "/#bible" },
@@ -128,9 +131,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Brand />
             <nav className="main-nav" aria-label="Main navigation">
               <a className="nav-visit" href="/#visit">Plan a visit</a>
-              <a href="/#updates">Updates</a>
+              <Link href="/events">Events</Link>
+              <Link href="/sermons">Sermons</Link>
               <a href="/#beliefs">Beliefs</a>
-              <a href="/#bible">Bible guide</a>
             </nav>
             <ThemeSwitch />
           </div>

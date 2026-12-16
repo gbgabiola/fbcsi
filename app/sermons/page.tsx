@@ -3,12 +3,13 @@ import Link from "next/link";
 import { listPublicSermons } from "../../lib/sermons";
 import { sermonSearchTerm } from "../../lib/sermon-fields";
 import { SermonCards } from "../sermon-cards";
-export const metadata: Metadata = {
+import { pageMetadata } from "../../lib/page-metadata";
+export const metadata: Metadata = pageMetadata({
   title: "Sermons and Bible teaching",
   description:
     "Browse church messages by title, speaker, Bible passage or series.",
-  alternates: { canonical: "/sermons" },
-};
+  path: "/sermons",
+});
 export default async function SermonLibrary({
   searchParams,
 }: {

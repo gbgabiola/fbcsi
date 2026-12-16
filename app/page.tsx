@@ -11,33 +11,27 @@ import { UpcomingEvents } from "./event-cards";
 import { AnnouncementFeed } from "./announcement-feed";
 import type { Metadata } from "next";
 import { church } from "../lib/church";
+import { pageMetadata } from "../lib/page-metadata";
+import { telephoneHref } from "../lib/contact";
 import { scheduleForDisplay } from "../lib/schedule";
 import { BibleGuide } from "./bible-guide";
 import { ChurchUpdates } from "./church-updates";
 
 export const metadata: Metadata = {
-  description: church.description,
-  alternates: { canonical: "/" },
+  ...pageMetadata({ description: church.description, path: "/" }),
   verification: { google: "4iPbrwzcOoDsogi5HOXpAqc3cxxE01MUcBT5AMVkB0o" },
-  openGraph: {
-    type: "website",
-    locale: "en_PH",
-    title: church.title,
-    description: church.description,
-    siteName: church.name,
-    url: "/",
-    images: [{ url: church.logo, width: 2048, height: 1176, alt: "Official church logo" }],
-  },
 };
 
-function churchSchemaFor(church: { name: string; url: string; logo: string; facebook: string; map: string; street: string; locality: string; region: string }) { return {
+function churchSchemaFor(church: { name: string; url: string; logo: string; facebook: string; youtube: string; instagram: string; map: string; street: string; locality: string; region: string; phone: string; email: string }) { return {
   "@context": "https://schema.org",
   "@type": "Church",
   name: church.name,
   url: new URL("/", church.url).href,
   image: new URL(church.logo, church.url).href,
-  sameAs: [church.facebook],
+  sameAs: [church.facebook, church.youtube, church.instagram].filter(Boolean),
   hasMap: church.map,
+  ...(telephoneHref(church.phone) ? { telephone: church.phone } : {}),
+  ...(church.email ? { email: church.email } : {}),
   address: {
     "@type": "PostalAddress",
     streetAddress: church.street,
@@ -49,8 +43,11 @@ function churchSchemaFor(church: { name: string; url: string; logo: string; face
 
 export default async function Home() {
   const [settings, announcements, events, sermons] = await Promise.all([publicSettings(), publicAnnouncements(), publicEvents(), latestSermons()]);
+  const now = Date.now();
   const weeklySchedule = scheduleForDisplay(settings.weeklySchedule);
   const sundaySchedule = weeklySchedule.filter(({ day }) => day === "Sunday");
+  const hasUnconfirmedTime = weeklySchedule.some(({ start }) => !start);
+  const phoneHref = telephoneHref(settings.phone);
   const publishedChurch = { ...church, ...settings };
   const churchSchema = churchSchemaFor(publishedChurch);
   return (
@@ -67,7 +64,7 @@ export default async function Home() {
           <ul className="sunday-schedule" aria-label="Sunday service times in Philippine time">
             {sundaySchedule.map(({ gathering, start }, index) => (
               <li key={index}>
-                {start ? <time dateTime={start.time}>{start.label}</time> : <span>To be announced</span>}
+                {start ? <time dateTime={start.time}>{start.label}</time> : <span>Time to be confirmed</span>}
                 <span>{gathering}</span>
               </li>
             ))}
@@ -83,11 +80,17 @@ export default async function Home() {
         <div className="visit">
           <div>
             <h2 id="visit-title">Plan your visit</h2>
-            <address>{settings.street}<br />{settings.locality}, {settings.region}, Philippines</address>
+            <address>{settings.village}<br />{settings.street}<br />{settings.locality}, {settings.region}, Philippines</address>
           </div>
+          {(phoneHref || settings.email) && (
+            <ul className="visit-contact" aria-label="Contact the church">
+              {phoneHref && <li>Call or text <a href={phoneHref}>{settings.phone}</a></li>}
+              {settings.email && <li>Email <a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
+            </ul>
+          )}
           <div className="visit-links">
             <a className="button" href={settings.map}>Get directions <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href={settings.facebook}>Ask us on Facebook <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href={settings.facebook}>Message us on Facebook <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div className="schedule">
@@ -99,18 +102,18 @@ export default async function Home() {
                 <tr key={index}>
                   <td>{day}</td>
                   <th scope="row">{gathering}</th>
-                  <td>{start ? <time dateTime={start.time}>{start.label}</time> : "To be announced"}</td>
+                  <td>{start ? <time dateTime={start.time}>{start.label}</time> : <span className="unconfirmed">Time to be confirmed</span>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="sources">All times are Philippine time. Contact the church for outreach meeting points and schedule updates.</p>
+          <p className="sources">All times are Philippine time.{hasUnconfirmedTime ? " Please contact the church before attending a gathering whose time is still to be confirmed." : ""} Contact the church for outreach meeting points and schedule updates.</p>
         </div>
       </section>
-      <UpcomingEvents items={eventOccurrences(events).slice(0, 6)} initialNow={Date.now()} />
-      <AnnouncementFeed items={announcements} initialNow={Date.now()} />
+      <UpcomingEvents items={eventOccurrences(events, now).slice(0, 6)} now={now} />
+      <AnnouncementFeed items={announcements} now={now} />
       <RecentSermons items={sermons.items.slice(0, 3)} />
-      <ChurchUpdates facebook={settings.facebook} />
+      <ChurchUpdates facebook={settings.facebook} posts={settings.facebookPosts} />
       {settings.statementOfFaith ? (
         <ChurchStatement text={settings.statementOfFaith} />
       ) : (
@@ -118,7 +121,7 @@ export default async function Home() {
       )}
       <section id="practices" className="practices section">
         <div className="wrap practice-grid">
-          <div className="section-intro"><h2>Life in a Baptist church</h2><p>Learn about two ordinances and the role of the local congregation.</p></div>
+          <div className="section-intro"><h2>Life in a Baptist church</h2><p>These are common practices in Baptist churches: two ordinances and the role of the local congregation. For how the San Isidro congregation observes them, contact the church directly.</p></div>
           <div>
             <details open><summary>Believer’s baptism</summary><p>After professing faith in Christ, believers are baptized by immersion, publicly identifying with his death, burial, and resurrection. <span className="reference">Romans 6:3–4</span></p></details>
             <details><summary>The Lord’s Supper</summary><p>The congregation shares bread and the cup in remembrance of Jesus’ death. <span className="reference">1 Corinthians 11:23–26</span></p></details>

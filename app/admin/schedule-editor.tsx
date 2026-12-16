@@ -14,7 +14,7 @@ export function ScheduleEditor({ entries, disabled, onChange }: { entries: Sched
   return (
     <fieldset className="schedule-editor" disabled={disabled} aria-describedby="schedule-help">
       <legend>Weekly schedule</legend>
-      <p id="schedule-help">Gatherings display in day and time order. All times are Philippine time. Leave a time blank to display “To be announced”. Add up to {maximumGatherings} gatherings; changes appear after publishing.</p>
+      <p id="schedule-help">Gatherings display in day and time order. All times are Philippine time. Leave a time blank until it is confirmed; the website shows “Time to be confirmed” and asks visitors to contact the church. Add up to {maximumGatherings} gatherings; changes appear after publishing.</p>
       {rows.map((entry, index) => (
         <fieldset className="schedule-entry" key={entry.id}>
           <legend>Gathering {index + 1}</legend>
