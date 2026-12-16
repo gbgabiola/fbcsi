@@ -48,7 +48,7 @@ export default async function EventsPage({
       </div>
       <EventCards
         items={items.slice((page - 1) * 20, page * 20)}
-        initialNow={now}
+        now={now}
         headingLevel={2}
       />
       {(page > 1 || items.length > 20) && (

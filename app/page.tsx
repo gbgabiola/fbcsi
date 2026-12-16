@@ -43,6 +43,7 @@ function churchSchemaFor(church: { name: string; url: string; logo: string; face
 
 export default async function Home() {
   const [settings, announcements, events, sermons] = await Promise.all([publicSettings(), publicAnnouncements(), publicEvents(), latestSermons()]);
+  const now = Date.now();
   const weeklySchedule = scheduleForDisplay(settings.weeklySchedule);
   const sundaySchedule = weeklySchedule.filter(({ day }) => day === "Sunday");
   const hasUnconfirmedTime = weeklySchedule.some(({ start }) => !start);
@@ -109,8 +110,8 @@ export default async function Home() {
           <p className="sources">All times are Philippine time.{hasUnconfirmedTime ? " Please contact the church before attending a gathering whose time is still to be confirmed." : ""} Contact the church for outreach meeting points and schedule updates.</p>
         </div>
       </section>
-      <UpcomingEvents items={eventOccurrences(events).slice(0, 6)} initialNow={Date.now()} />
-      <AnnouncementFeed items={announcements} initialNow={Date.now()} />
+      <UpcomingEvents items={eventOccurrences(events, now).slice(0, 6)} now={now} />
+      <AnnouncementFeed items={announcements} now={now} />
       <RecentSermons items={sermons.items.slice(0, 3)} />
       <ChurchUpdates facebook={settings.facebook} posts={settings.facebookPosts} />
       {settings.statementOfFaith ? (
