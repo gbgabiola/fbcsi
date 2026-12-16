@@ -127,7 +127,7 @@ export default async function Home() {
       )}
       <section id="practices" className="practices section">
         <div className="wrap practice-grid">
-          <div className="section-intro"><h2>Life in a Baptist church</h2><p>Learn about two ordinances and the role of the local congregation.</p></div>
+          <div className="section-intro"><h2>Life in a Baptist church</h2><p>These are common practices in Baptist churches: two ordinances and the role of the local congregation. For how the San Isidro congregation observes them, contact the church directly.</p></div>
           <div>
             <details open><summary>Believer’s baptism</summary><p>After professing faith in Christ, believers are baptized by immersion, publicly identifying with his death, burial, and resurrection. <span className="reference">Romans 6:3–4</span></p></details>
             <details><summary>The Lord’s Supper</summary><p>The congregation shares bread and the cup in remembrance of Jesus’ death. <span className="reference">1 Corinthians 11:23–26</span></p></details>
