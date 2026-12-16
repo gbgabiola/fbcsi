@@ -1,8 +1,7 @@
 name: Checks
 
+# Pushes to main are verified by the Release workflow, which calls this one.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_call:
     inputs:
@@ -14,15 +13,20 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: checks-${{ github.event.pull_request.number || inputs.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref || github.sha }}
-      - uses: actions/setup-node@v5
+          persist-credentials: false
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -33,3 +37,11 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - name: Keep browser traces from failed runs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
