@@ -177,6 +177,9 @@ h3 { font-size: 1.55rem; }
   background: var(--cream);
 }
 .visit address { margin-top: 1rem; color: var(--soft); font-style: normal; }
+.visit-contact { margin: 1rem 0 0; padding: 0; list-style: none; color: var(--soft); }
+.visit-contact a { color: var(--ink); font-weight: 650; overflow-wrap: anywhere; }
+.schedule .unconfirmed { color: var(--soft); font-style: italic; }
 .visit-links { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1.25rem; }
 .church-updates { border-top: 1px solid var(--line); }
 .beliefs-section { background: var(--cream); }

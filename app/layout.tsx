@@ -128,9 +128,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Brand />
             <nav className="main-nav" aria-label="Main navigation">
               <a className="nav-visit" href="/#visit">Plan a visit</a>
-              <a href="/#updates">Updates</a>
+              <Link href="/events">Events</Link>
+              <Link href="/sermons">Sermons</Link>
               <a href="/#beliefs">Beliefs</a>
-              <a href="/#bible">Bible guide</a>
             </nav>
             <ThemeSwitch />
           </div>
