@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publicSermon } from "../../../lib/sermons";
-import { church } from "../../../lib/church";
+import { pageMetadata } from "../../../lib/page-metadata";
 import { SermonVideo } from "../../sermon-video";
 
 export const dynamic = "force-dynamic";
@@ -20,17 +20,12 @@ export async function generateMetadata({
       title: "Message not found",
       robots: { index: false, follow: false },
     };
-  return {
+  return pageMetadata({
     title: sermon.title,
     description: sermon.description.slice(0, 160),
-    alternates: { canonical: `/sermons/${sermon.id}` },
-    openGraph: {
-      type: "article",
-      title: sermon.title,
-      description: sermon.description.slice(0, 160),
-      url: new URL(`/sermons/${sermon.id}`, church.url).href,
-    },
-  };
+    path: `/sermons/${sermon.id}`,
+    type: "article",
+  });
 }
 export default async function SermonPage({
   params,

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { church } from "../../lib/church";
+import { pageMetadata } from "../../lib/page-metadata";
 import { publicEvents } from "../../lib/events";
 import { eventOccurrences } from "../../lib/event-fields";
 import { EventCards } from "../event-cards";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Church events",
   description:
     "Upcoming gatherings and outreach at Fundamental Baptist Church in San Isidro, San Fernando, Pampanga.",
-  alternates: { canonical: "/events" },
-};
+  path: "/events",
+});
 export const revalidate = 300;
 export default async function EventsPage({
   searchParams,

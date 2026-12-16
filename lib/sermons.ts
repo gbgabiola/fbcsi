@@ -96,3 +96,10 @@ export const publicSermon = cache(
     return rows[0] ? publicRecord(rows[0] as Row) : null;
   },
 );
+export async function publicSermonSitemap() {
+  if (!process.env.DATABASE_URL) return [];
+  const sql = settingsDatabase();
+  const rows =
+    await sql`select id,updated_at from public.sermons where status='published' and message_date<=(now() at time zone 'Asia/Manila')::date order by message_date desc,id desc limit 1000`;
+  return rows.map((row) => ({ id: String(row.id), updatedAt: new Date(row.updated_at).toISOString() }));
+}

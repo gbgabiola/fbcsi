@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { church } from "../lib/church";
+import { logoImage } from "../lib/page-metadata";
 import { telephoneHref } from "../lib/contact";
 import { FooterIcon } from "./footer-icon";
 import { themeScript } from "./theme";
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
     template: "%s | Fundamental Baptist Church",
   },
   description: church.description,
+  openGraph: { type: "website", locale: "en_PH", siteName: church.name, images: [logoImage] },
+  twitter: { card: "summary" },
 };
 
 function Brand() {

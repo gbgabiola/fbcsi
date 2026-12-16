@@ -11,34 +11,27 @@ import { UpcomingEvents } from "./event-cards";
 import { AnnouncementFeed } from "./announcement-feed";
 import type { Metadata } from "next";
 import { church } from "../lib/church";
+import { pageMetadata } from "../lib/page-metadata";
 import { telephoneHref } from "../lib/contact";
 import { scheduleForDisplay } from "../lib/schedule";
 import { BibleGuide } from "./bible-guide";
 import { ChurchUpdates } from "./church-updates";
 
 export const metadata: Metadata = {
-  description: church.description,
-  alternates: { canonical: "/" },
+  ...pageMetadata({ description: church.description, path: "/" }),
   verification: { google: "4iPbrwzcOoDsogi5HOXpAqc3cxxE01MUcBT5AMVkB0o" },
-  openGraph: {
-    type: "website",
-    locale: "en_PH",
-    title: church.title,
-    description: church.description,
-    siteName: church.name,
-    url: "/",
-    images: [{ url: church.logo, width: 2048, height: 1176, alt: "Official church logo" }],
-  },
 };
 
-function churchSchemaFor(church: { name: string; url: string; logo: string; facebook: string; map: string; street: string; locality: string; region: string }) { return {
+function churchSchemaFor(church: { name: string; url: string; logo: string; facebook: string; youtube: string; instagram: string; map: string; street: string; locality: string; region: string; phone: string; email: string }) { return {
   "@context": "https://schema.org",
   "@type": "Church",
   name: church.name,
   url: new URL("/", church.url).href,
   image: new URL(church.logo, church.url).href,
-  sameAs: [church.facebook],
+  sameAs: [church.facebook, church.youtube, church.instagram].filter(Boolean),
   hasMap: church.map,
+  ...(telephoneHref(church.phone) ? { telephone: church.phone } : {}),
+  ...(church.email ? { email: church.email } : {}),
   address: {
     "@type": "PostalAddress",
     streetAddress: church.street,
