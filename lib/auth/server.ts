@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { allowLocalAdmin } from "./local-admin";
 import { isAdministrator } from "./authorization";
+import { turnstileConfigured } from "./turnstile";
 import { createNeonAuth } from "@neon/auth/next/server";
 
 type OtpResult = Promise<{ data?: { user?: { id: string; emailVerified?: boolean } } | null; error: { code?: string; status?: number } | null }>;
@@ -22,7 +23,7 @@ export async function createAuthentication() {
   const baseUrl = process.env.NEON_AUTH_BASE_URL;
   const secret = process.env.NEON_AUTH_COOKIE_SECRET;
   const adminId = process.env.NEON_ADMIN_USER_ID;
-  if (!baseUrl || !secret || secret.length < 32 || !adminId) return null;
+  if (!baseUrl || !secret || secret.length < 32 || !adminId || !turnstileConfigured({ VERCEL_ENV: process.env.VERCEL_ENV, TURNSTILE_SITE_KEY: process.env.TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY })) return null;
   // The SDK runtime exposes OTP endpoints, but 0.8.2 omits their server types.
   const auth = createNeonAuth({ baseUrl, cookies: { secret, sessionDataTtl: 1 } }) as ReturnType<typeof createNeonAuth> & OtpMethods;
   return {
