@@ -15,49 +15,18 @@ jobs:
     needs: verify-main
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: write
-      pull-requests: write
-      issues: write
-    outputs:
-      candidate: ${{ steps.candidate.outputs.sha }}
     steps:
+      # An App token, unlike GITHUB_TOKEN, lets the release pull request run the usual Checks.
+      - name: Create the release App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
       - uses: googleapis/release-please-action@8b8fd2cc23b2e18957157a9d923d75aa0c6f6ad5 # v4
         with:
-          token: ${{ github.token }}
-      - name: Find the pending release candidate
-        id: candidate
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          branch=$(gh api "repos/$GH_REPO/pulls?state=open&base=main&per_page=100" --jq '[.[] | select(.head.ref | startswith("release-please--branches--main"))][0].head.ref // ""')
-          sha=""
-          if [ -n "$branch" ]; then
-            sha=$(gh api "repos/$GH_REPO/git/ref/heads/$branch" --jq '.object.sha')
-          fi
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
-  verify-candidate:
-    needs: prepare
-    if: needs.prepare.outputs.candidate != ''
-    uses: ./.github/workflows/checks.yml
-    with:
-      ref: ${{ needs.prepare.outputs.candidate }}
-  candidate-status:
-    needs: [prepare, verify-candidate]
-    if: always() && needs.prepare.outputs.candidate != ''
-    runs-on: ubuntu-latest
-    permissions:
-      statuses: write
-    steps:
-      - name: Record the tested candidate commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          CANDIDATE_SHA: ${{ needs.prepare.outputs.candidate }}
-          RESULT: ${{ needs.verify-candidate.result }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          state=failure
-          if [ "$RESULT" = success ]; then state=success; fi
-          gh api "repos/$GH_REPO/statuses/$CANDIDATE_SHA" -f "state=$state" -f context="Release candidate checks" -f "target_url=$RUN_URL" -f description="Verify the release candidate before review"
+          token: ${{ steps.app-token.outputs.token }}
