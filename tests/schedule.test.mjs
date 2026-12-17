@@ -85,3 +85,13 @@ test("regular Sunday Worship and Wednesday Prayer keep their defaults but remain
   assert.equal(defaultWeeklySchedule.find(({ gathering }) => gathering === "Worship Service").time, "09:30");
   assert.equal(defaultWeeklySchedule.find(({ gathering }) => gathering === "Prayer Meeting").time, "18:00");
 });
+test("schedule errors name the input to correct in the failing row", () => {
+  const cases = [
+    [{ ...gathering, day: "Someday" }, "scheduleDay"],
+    [{ ...gathering, gathering: " " }, "scheduleGathering"],
+    [{ ...gathering, time: "25:00" }, "scheduleTime"],
+  ];
+  for (const [invalid, field] of cases) {
+    assert.throws(() => validateWeeklySchedule([gathering, invalid]), (error) => error.field === field && error.index === 1 && /Check gathering 2/.test(error.message));
+  }
+});

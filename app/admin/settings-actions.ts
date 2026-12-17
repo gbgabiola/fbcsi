@@ -3,17 +3,22 @@
 import { revalidatePath } from "next/cache";
 import { createAuthentication } from "../../lib/auth/server";
 import { settingsDatabase, validateSettings } from "../../lib/settings";
+import { invalidField } from "../../lib/field-error";
 
-export type SettingsState = { message: string; saved: boolean; revision?: number };
+export type SettingsState = { message: string; saved: boolean; revision?: number; field?: { name: string; index: number } };
 
 export async function saveSettings(_state: SettingsState, form: FormData): Promise<SettingsState> {
   const authentication = await createAuthentication();
   if (!authentication || await authentication.access() !== "granted") return { message: "Administrator access is required.", saved: false };
-  if (!process.env.DATABASE_URL && process.env.NODE_ENV === "development") return { message: "Local preview: connect a test database to save changes.", saved: false };
   let values;
   try { values = validateSettings(form); } catch (error) {
-    return { message: error instanceof Error ? error.message : "Check the settings and try again.", saved: false };
+    return {
+      message: error instanceof Error ? error.message : "Check the settings and try again.",
+      saved: false,
+      field: invalidField(error),
+    };
   }
+  if (!process.env.DATABASE_URL && process.env.NODE_ENV === "development") return { message: "Local preview: connect a test database to save changes.", saved: false };
   let nextRevision: number;
   try {
     const revision = Number(form.get("revision"));

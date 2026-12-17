@@ -40,12 +40,12 @@ export function validateFacebookPosts(value: unknown): FacebookPostLink[] {
   }
   return value.map((entry, index) => {
     const row = `Facebook post ${index + 1}`;
-    if (!entry || typeof entry !== "object") throw new Error(`Check ${row}.`);
+    if (!entry || typeof entry !== "object") throw Object.assign(new Error(`Check ${row}.`), { field: "facebookPostTitle", index });
     const { title, date, url } = entry as Record<string, unknown>;
-    if (typeof title !== "string" || !title.trim() || title.trim().length > 120) throw new Error(`${row}: enter a title of up to 120 characters.`);
-    if (typeof date !== "string" || !validDate(date)) throw new Error(`${row}: choose the date it was posted.`);
+    if (typeof title !== "string" || !title.trim() || title.trim().length > 120) throw Object.assign(new Error(`${row}: enter a title of up to 120 characters.`), { field: "facebookPostTitle", index });
+    if (typeof date !== "string" || !validDate(date)) throw Object.assign(new Error(`${row}: choose the date it was posted.`), { field: "facebookPostDate", index });
     const href = typeof url === "string" ? facebookUrl(url.trim()) : null;
-    if (!href) throw new Error(`${row}: paste the post’s https://www.facebook.com/… link.`);
+    if (!href) throw Object.assign(new Error(`${row}: paste the post’s https://www.facebook.com/… link.`), { field: "facebookPostUrl", index });
     return { title: title.trim(), date, url: href };
   });
 }

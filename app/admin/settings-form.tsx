@@ -38,6 +38,21 @@ export function SettingsForm({ values, revision }: { values: Settings; revision:
     refreshDirty();
   }, [refreshDirty]);
   useEffect(() => { if (!pending) refreshDirty(); }, [pending, refreshDirty]);
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    for (const element of form.querySelectorAll("[aria-invalid]")) {
+      element.removeAttribute("aria-invalid");
+      element.setAttribute("aria-describedby", (element.getAttribute("aria-describedby") || "").replace(/\s*settings-message/, "").trim());
+      if (!element.getAttribute("aria-describedby")) element.removeAttribute("aria-describedby");
+    }
+    if (!state.field) return;
+    const invalid = form.querySelectorAll<HTMLElement>(`[name="${CSS.escape(state.field.name)}"]`)[state.field.index];
+    if (!invalid) return;
+    invalid.setAttribute("aria-invalid", "true");
+    invalid.setAttribute("aria-describedby", [invalid.getAttribute("aria-describedby"), "settings-message"].filter(Boolean).join(" "));
+    invalid.focus();
+  }, [state]);
   useUnsavedChanges(dirty);
 
   return (
@@ -69,7 +84,7 @@ export function SettingsForm({ values, revision }: { values: Settings; revision:
       <ChurchContentEditor values={values} disabled={pending} />
       <ScheduleEditor entries={values.weeklySchedule} disabled={pending} onChange={refreshDirty} />
       <FacebookPostsEditor posts={values.facebookPosts} disabled={pending} onChange={refreshDirty} />
-      <p role="status">{state.message}{dirty ? " You have unpublished changes." : ""}</p>
+      <p id="settings-message" role="status">{state.message}{dirty ? " You have unpublished changes." : ""}</p>
       <button className="button" type="submit" disabled={pending}>{pending ? "Publishing…" : "Publish settings"}</button>
     </form>
   );
