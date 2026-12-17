@@ -13,3 +13,6 @@ supabase/.temp/
 .next-browser/
 test-results/
 playwright-report/
+
+# Written by next dev
+AGENTS.md

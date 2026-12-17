@@ -89,3 +89,17 @@ test("formatting toggles, safe previews and required-field recovery work", async
   await expect(field).toBeFocused();
   expect(writes).toHaveLength(0);
 });
+test("settings errors focus and mark the field to correct", async ({ page }) => {
+  await page.goto("/admin/settings");
+  const map = page.getByLabel("Map URL", { exact: true });
+  await map.fill("https://example.org/church");
+  await page.getByRole("button", { name: "Publish settings", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Map URL must use an approved HTTPS host." })).toBeVisible();
+  await expect(map).toBeFocused();
+  await expect(map).toHaveAttribute("aria-invalid", "true");
+  await expect(map).toHaveValue("https://example.org/church");
+  await map.fill("https://maps.app.goo.gl/7hfevm2YGM75h9829");
+  await page.getByRole("button", { name: "Publish settings", exact: true }).click();
+  await expect(page.getByText("Local preview: connect a test database to save changes.")).toBeVisible();
+  await expect(map).not.toHaveAttribute("aria-invalid");
+});

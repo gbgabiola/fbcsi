@@ -1,3 +1,4 @@
+import { fieldError } from "./field-error";
 import { churchContentFields, churchContentFromForm } from "./church-content";
 import { scheduleFromForm, validateWeeklySchedule } from "./schedule";
 import { facebookPostsFromForm, validateFacebookPosts } from "./facebook-posts";
@@ -31,20 +32,20 @@ export function validateSettings(form: FormData): Settings {
   for (const [key, label] of settingFields) {
     if (churchContentFields.some(([contentKey]) => contentKey === key)) continue;
     const value = String(form.get(key) ?? "").trim();
-    if (value.length > 500 || (!value && !["youtube", "instagram", "phone", "email"].includes(key))) throw new Error(label + " is required and must be at most 500 characters.");
+    if (value.length > 500 || (!value && !["youtube", "instagram", "phone", "email"].includes(key))) throw fieldError(label + " is required and must be at most 500 characters.", key);
     if (value && ["map", "facebook", "youtube", "instagram"].includes(key)) {
       let url: URL;
-      try { url = new URL(value); } catch { throw new Error(label + " must be a valid HTTPS URL."); }
+      try { url = new URL(value); } catch { throw fieldError(label + " must be a valid HTTPS URL.", key); }
       const hosts: Record<string, string[]> = {
         map: ["maps.app.goo.gl", "maps.google.com", "google.com", "www.google.com"],
         facebook: ["facebook.com", "www.facebook.com"],
         youtube: ["youtube.com", "www.youtube.com", "youtu.be"],
         instagram: ["instagram.com", "www.instagram.com"],
       };
-      if (url.protocol !== "https:" || url.username || url.password || !hosts[key].includes(url.hostname)) throw new Error(label + " must use an approved HTTPS host.");
+      if (url.protocol !== "https:" || url.username || url.password || !hosts[key].includes(url.hostname)) throw fieldError(label + " must use an approved HTTPS host.", key);
     }
-    if (key === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) throw new Error("Enter a valid contact email.");
-    if (key === "phone" && value && !/^\+?[\d\s()-]{7,30}$/.test(value)) throw new Error("Enter a valid phone number.");
+    if (key === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) throw fieldError("Enter a valid contact email.", key);
+    if (key === "phone" && value && !/^\+?[\d\s()-]{7,30}$/.test(value)) throw fieldError("Enter a valid phone number.", key);
     settings[key] = value;
   }
   settings.weeklySchedule = scheduleFromForm(form);

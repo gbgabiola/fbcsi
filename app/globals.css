@@ -357,6 +357,7 @@ button:disabled { opacity: .65; cursor: wait; }
 
 .admin-form textarea { resize: vertical; }
 
+.admin-form [aria-invalid="true"] { border-color: #b42318; outline: 2px solid #b42318; outline-offset: 1px; }
 .schedule-editor, .schedule-entry { min-width: 0; display: grid; gap: 1rem; border: 1px solid var(--line); padding: 1rem; }
 .schedule-editor { margin: 1rem 0; }
 .schedule-editor legend { font-weight: 650; padding: 0 .35rem; }

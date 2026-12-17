@@ -44,3 +44,8 @@ test("featured posts are read from the settings form in row order", () => {
 test("post dates display without shifting across time zones", () => {
   assert.equal(facebookPostDateLabel("2026-10-26"), "October 26, 2026");
 });
+
+test("featured post errors name the input to correct in the failing row", () => {
+  assert.throws(() => validateFacebookPosts([post, { ...post, url: "https://example.org/post" }]), (error) => error.field === "facebookPostUrl" && error.index === 1);
+  assert.throws(() => validateFacebookPosts([{ ...post, date: "" }]), (error) => error.field === "facebookPostDate" && error.index === 0);
+});

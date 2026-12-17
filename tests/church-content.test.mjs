@@ -50,3 +50,8 @@ test("clearing content removes it without retaining the former statement", () =>
   form.set("statementOfFaith", "  \n ");
   assert.equal(churchContentFromForm(form).statementOfFaith, "");
 });
+test("church content errors name the field to correct", () => {
+  const form = new FormData();
+  form.set("ministriesText", "x".repeat(5001));
+  assert.throws(() => churchContentFromForm(form), (error) => error.field === "ministriesText");
+});

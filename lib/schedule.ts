@@ -17,11 +17,14 @@ export function validateWeeklySchedule(value: unknown): ScheduleEntry[] {
   }
   return value.map((entry, index) => {
     const error = `Check gathering ${index + 1}: choose a day, enter a name of up to 80 characters, and use a valid time or leave it blank.`;
-    if (!entry || typeof entry !== "object" || typeof entry.day !== "string" ||
-        !weekDays.includes(entry.day as ScheduleEntry["day"]) || typeof entry.gathering !== "string" ||
-        !entry.gathering.trim() || entry.gathering.trim().length > 80 || typeof entry.time !== "string" ||
-        (entry.time !== "" && !/^([01]\d|2[0-3]):[0-5]\d$/.test(entry.time))) {
-      throw new Error(error);
+    if (!entry || typeof entry !== "object" || typeof entry.day !== "string" || !weekDays.includes(entry.day as ScheduleEntry["day"])) {
+      throw Object.assign(new Error(error), { field: "scheduleDay", index });
+    }
+    if (typeof entry.gathering !== "string" || !entry.gathering.trim() || entry.gathering.trim().length > 80) {
+      throw Object.assign(new Error(error), { field: "scheduleGathering", index });
+    }
+    if (typeof entry.time !== "string" || (entry.time !== "" && !/^([01]\d|2[0-3]):[0-5]\d$/.test(entry.time))) {
+      throw Object.assign(new Error(error), { field: "scheduleTime", index });
     }
     return { day: entry.day as ScheduleEntry["day"], gathering: entry.gathering.trim(), time: entry.time };
   });
