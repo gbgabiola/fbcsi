@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   description: church.description,
   openGraph: { type: "website", locale: "en_PH", siteName: church.name, images: [logoImage] },
   twitter: { card: "summary" },
+  // Google Search Console ownership for the URL-prefix property; keep it while the property is in use.
+  verification: { google: "A1Y6KsjstUDK-LCkO7AEIHVkJ6JUwfo1zVITylyYAf4" },
 };
 
 function Brand() {
