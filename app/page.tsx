@@ -9,7 +9,6 @@ import { RecentSermons } from "./sermon-cards";
 import { eventOccurrences } from "../lib/event-fields";
 import { UpcomingEvents } from "./event-cards";
 import { AnnouncementFeed } from "./announcement-feed";
-import type { Metadata } from "next";
 import { church } from "../lib/church";
 import { pageMetadata } from "../lib/page-metadata";
 import { telephoneHref } from "../lib/contact";
@@ -17,10 +16,7 @@ import { scheduleForDisplay } from "../lib/schedule";
 import { BibleGuide } from "./bible-guide";
 import { ChurchUpdates } from "./church-updates";
 
-export const metadata: Metadata = {
-  ...pageMetadata({ description: church.description, path: "/" }),
-  verification: { google: "4iPbrwzcOoDsogi5HOXpAqc3cxxE01MUcBT5AMVkB0o" },
-};
+export const metadata = pageMetadata({ description: church.description, path: "/" });
 
 function churchSchemaFor(church: { name: string; url: string; logo: string; facebook: string; youtube: string; instagram: string; map: string; street: string; locality: string; region: string; phone: string; email: string }) { return {
   "@context": "https://schema.org",
