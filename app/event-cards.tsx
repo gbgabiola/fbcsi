@@ -37,7 +37,10 @@ export function EventCards({
   return (
     <div className="event-list">
       {visible.map((item) => (
-        <VisibleUntil key={`${item.id}-${item.occurrenceDate}`} until={item.occurrenceEnd}>
+        <VisibleUntil
+          key={`${item.id}-${item.occurrenceDate}`}
+          until={item.occurrenceEnd}
+        >
           <article className="announcement-card event-card">
             <p>
               <time dateTime={item.occurrenceStart}>

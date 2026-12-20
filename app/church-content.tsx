@@ -9,9 +9,7 @@ export function ChurchStory({ content }: { content: ChurchContentValues }) {
       aria-labelledby="about-title"
     >
       <h2 id="about-title">Our church</h2>
-      {content.aboutText && (
-        <FormattedText>{content.aboutText}</FormattedText>
-      )}
+      {content.aboutText && <FormattedText>{content.aboutText}</FormattedText>}
       {content.ministriesText && (
         <>
           <h3>Ministries and outreach</h3>

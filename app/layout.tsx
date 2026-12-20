@@ -18,7 +18,12 @@ export const metadata: Metadata = {
     template: "%s | Fundamental Baptist Church",
   },
   description: church.description,
-  openGraph: { type: "website", locale: "en_PH", siteName: church.name, images: [logoImage] },
+  openGraph: {
+    type: "website",
+    locale: "en_PH",
+    siteName: church.name,
+    images: [logoImage],
+  },
   twitter: { card: "summary" },
   // Google Search Console ownership for the URL-prefix property; keep it while the property is in use.
   verification: { google: "A1Y6KsjstUDK-LCkO7AEIHVkJ6JUwfo1zVITylyYAf4" },
@@ -28,7 +33,9 @@ function Brand() {
   return (
     <Link className="brand" href="/">
       <Image src={church.logo} alt="" width={96} height={55} />
-      <span>Fundamental Baptist Church<small>San Isidro</small></span>
+      <span>
+        Fundamental Baptist Church<small>San Isidro</small>
+      </span>
     </Link>
   );
 }
@@ -77,7 +84,11 @@ async function SiteFooter() {
           <address className="footer-contact">
             <a href={settings.map}>
               <FooterIcon name="address" />
-              <span>{settings.village}<br />{settings.locality}, Philippines</span>
+              <span>
+                {settings.village}
+                <br />
+                {settings.locality}, Philippines
+              </span>
             </a>
             {phoneHref && (
               <a href={phoneHref}>
@@ -93,11 +104,14 @@ async function SiteFooter() {
             )}
           </address>
           <nav className="footer-social" aria-label="Church social media">
-            {socials.map(({ icon, label, href }) => href && (
-              <a key={icon} href={href} aria-label={label} title={label}>
-                <FooterIcon name={icon} />
-              </a>
-            ))}
+            {socials.map(
+              ({ icon, label, href }) =>
+                href && (
+                  <a key={icon} href={href} aria-label={label} title={label}>
+                    <FooterIcon name={icon} />
+                  </a>
+                ),
+            )}
           </nav>
         </div>
         <nav className="footer-links" aria-label="Footer navigation">
@@ -106,7 +120,9 @@ async function SiteFooter() {
               <h2>{heading}</h2>
               <ul>
                 {links.map(({ label, href }) => (
-                  <li key={href}><a href={href}>{label}</a></li>
+                  <li key={href}>
+                    <a href={href}>{label}</a>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -114,7 +130,12 @@ async function SiteFooter() {
         </nav>
       </div>
       <div className="footer-bottom">
-        <p className="wrap"><small>© {new Date().getUTCFullYear()} {church.name} – San Isidro. All rights reserved.</small></p>
+        <p className="wrap">
+          <small>
+            © {new Date().getUTCFullYear()} {church.name} – San Isidro. All
+            rights reserved.
+          </small>
+        </p>
       </div>
     </footer>
   );
@@ -127,12 +148,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <a className="skip" href="#main">Skip to content</a>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         <header className="site-header">
           <div className="header wrap">
             <Brand />
             <nav className="main-nav" aria-label="Main navigation">
-              <a className="nav-visit" href="/#visit">Plan a visit</a>
+              <a className="nav-visit" href="/#visit">
+                Plan a visit
+              </a>
               <Link href="/events">Events</Link>
               <Link href="/sermons">Sermons</Link>
               <a href="/#beliefs">Beliefs</a>

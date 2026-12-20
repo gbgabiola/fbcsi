@@ -53,5 +53,8 @@ test("clearing content removes it without retaining the former statement", () =>
 test("church content errors name the field to correct", () => {
   const form = new FormData();
   form.set("ministriesText", "x".repeat(5001));
-  assert.throws(() => churchContentFromForm(form), (error) => error.field === "ministriesText");
+  assert.throws(
+    () => churchContentFromForm(form),
+    (error) => error.field === "ministriesText",
+  );
 });

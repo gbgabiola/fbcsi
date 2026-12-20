@@ -1,8 +1,13 @@
 export const church = {
   name: "Fundamental Baptist Church",
   title: "Fundamental Baptist Church | San Isidro, San Fernando",
-  description: "Plan a visit to Fundamental Baptist Church in San Isidro, San Fernando, Pampanga. Find Sunday worship times, directions, and Baptist beliefs.",
-  url: process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://fbcsi.vercel.app"),
+  description:
+    "Plan a visit to Fundamental Baptist Church in San Isidro, San Fernando, Pampanga. Find Sunday worship times, directions, and Baptist beliefs.",
+  url:
+    process.env.SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://fbcsi.vercel.app"),
   logo: "/fbcsi-logo.jpg",
   facebook: "https://www.facebook.com/fbcsi4Christ",
   map: "https://maps.app.goo.gl/7hfevm2YGM75h9829",

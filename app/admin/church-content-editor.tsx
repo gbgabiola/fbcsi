@@ -38,7 +38,8 @@ export function ChurchContentEditor({
             aria-describedby={key + "-help"}
           />
           <p id={key + "-help"}>
-            {help} Up to 5,000 characters; use the toolbar to format your content.
+            {help} Up to 5,000 characters; use the toolbar to format your
+            content.
           </p>
         </div>
       ))}

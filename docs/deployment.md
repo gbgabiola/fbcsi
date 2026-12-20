@@ -10,8 +10,8 @@
 
 Vercel deploys `main` to production and every pull request to a preview.
 `vercel.json` installs with `npm ci` and builds with `npm run check`, so a
-deployment fails if type checks, unit tests, or the build fail. `package.json`
-pins Node.js 24.
+deployment fails if formatting, type checks, unit tests, or the build fail.
+`package.json` pins Node.js 24.
 
 Set the [environment variables](development.md#environment-variables) in the
 Vercel project for Production and Preview. Leave `DEV_ADMIN_BYPASS` unset; it

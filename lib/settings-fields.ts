@@ -16,13 +16,22 @@ export const settingFields = [
   ["youtube", "YouTube URL", churchContact.youtube || ""],
   ["instagram", "Instagram URL", churchContact.instagram || ""],
   ["welcomeTitle", "Welcome heading", "Come worship with us"],
-  ["welcomeText", "Welcome introduction", "Join Fundamental Baptist Church this Sunday for Bible teaching and worship."],
+  [
+    "welcomeText",
+    "Welcome introduction",
+    "Join Fundamental Baptist Church this Sunday for Bible teaching and worship.",
+  ],
 ] as const;
 
-export type SettingKey = typeof settingFields[number][0];
-export type Settings = Record<SettingKey, string> & { weeklySchedule: ScheduleEntry[]; facebookPosts: FacebookPostLink[] };
+export type SettingKey = (typeof settingFields)[number][0];
+export type Settings = Record<SettingKey, string> & {
+  weeklySchedule: ScheduleEntry[];
+  facebookPosts: FacebookPostLink[];
+};
 export const defaultSettings: Settings = {
-  ...Object.fromEntries(settingFields.map(([key, , value]) => [key, value])) as Record<SettingKey, string>,
+  ...(Object.fromEntries(
+    settingFields.map(([key, , value]) => [key, value]),
+  ) as Record<SettingKey, string>),
   weeklySchedule: defaultWeeklySchedule,
   facebookPosts: defaultFacebookPosts,
 };
