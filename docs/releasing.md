@@ -1,0 +1,78 @@
+# Releasing
+
+The repository follows [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
+and [Semantic Versioning](https://semver.org). Versions are set by
+[release-please](https://github.com/googleapis/release-please) from pull
+request titles; nothing is versioned by hand.
+
+## Pull requests
+
+1. Branch from `main` with a short, descriptive name such as
+   `fix/event-recurrence` or `docs/setup-guide`.
+2. Open a pull request to `main` with a
+   [Conventional Commits](https://www.conventionalcommits.org) title, such as
+   `fix(events): Hide cancelled events after they end`. The **Pull request**
+   workflow rejects other titles.
+3. Review the Vercel preview and wait for the required `validate` and `title`
+   checks.
+4. Merge with **Squash and merge**. The pull request title and description
+   become the single commit on `main`, and GitHub deletes the branch.
+
+The `Protect main` ruleset enforces this: changes reach `main` only through a
+pull request, squash merging is the only allowed method, history stays linear,
+`validate` and `title` must pass, and force pushes and deletion are blocked.
+
+## Continuous integration
+
+The **CI** workflow (`ci.yml`) runs on every pull request. It installs
+dependencies with the Node.js version in `.nvmrc`, runs `npm run check`, then
+the Playwright browser tests, and keeps traces of failed browser tests for
+seven days. Its `validate` job is the required check. On `main`, the
+**Release** workflow runs the same job before release-please.
+
+## Versions
+
+The squash commit title decides the next version:
+
+| Title                                                                         | Release           | Example       |
+| ----------------------------------------------------------------------------- | ----------------- | ------------- |
+| `fix:` or `perf:`                                                             | Patch             | 1.8.1 → 1.8.2 |
+| `feat:`                                                                       | Minor             | 1.8.1 → 1.9.0 |
+| `!` after the type, or a `BREAKING CHANGE:` footer                            | Major             | 1.8.1 → 2.0.0 |
+| `docs:`, `chore:`, `ci:`, `build:`, `refactor:`, `test:`, `style:`, `revert:` | None on their own | —             |
+
+## Release flow
+
+1. After each merge to `main`, the **Release** workflow validates `main`, then
+   runs release-please. When there are releasable changes, it opens or updates
+   a pull request titled `chore(main): release X.Y.Z`, which bumps
+   `package.json` and `.release-please-manifest.json` and adds the entries to
+   `CHANGELOG.md`.
+2. The workflow acts as the `gbgabiola-release` GitHub App, so the release
+   pull request runs CI like any other pull request.
+3. Review the release pull request and merge it with **Squash and merge**.
+4. release-please tags the commit `vX.Y.Z` and publishes a GitHub release
+   with the same notes. Vercel deploys the merge like any other.
+
+Don't edit versions, `CHANGELOG.md`, the manifest, or tags by hand. For a
+deliberate version jump, set `release-as` in `release-please-config.json` for
+one release and remove it afterwards.
+
+## Release files
+
+| File                            | Role                                                                       |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| `.github/workflows/release.yml` | Validates `main` and runs release-please with the release App token        |
+| `release-please-config.json`    | Release type `node`, tags without a component, and the history start point |
+| `.release-please-manifest.json` | The last released version; release-please reads and updates it             |
+| `CHANGELOG.md`                  | Release notes; entries up to 1.8.1 come from the GitHub releases           |
+
+The App needs read and write access to contents, issues, and pull requests on
+this repository. Its client ID and private key are stored as the
+`RELEASE_APP_CLIENT_ID` and `RELEASE_APP_PRIVATE_KEY` repository secrets.
+
+## Dependencies
+
+Dependabot opens one grouped pull request a month for npm and one for GitHub
+Actions, with minor and patch updates only. Major updates are done by hand in
+their own pull requests. Third-party actions are pinned to a full commit SHA.

@@ -9,14 +9,14 @@ concurrency:
   group: release-main
   cancel-in-progress: false
 jobs:
-  verify-main:
-    uses: ./.github/workflows/checks.yml
+  validate:
+    uses: ./.github/workflows/ci.yml
   prepare:
-    needs: verify-main
+    needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # An App token, unlike GITHUB_TOKEN, lets the release pull request run the usual Checks.
+      # An App token, unlike GITHUB_TOKEN, lets the release pull request run the usual CI checks.
       - name: Create the release App token
         id: app-token
         uses: actions/create-github-app-token@v3
