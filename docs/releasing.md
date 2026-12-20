@@ -52,14 +52,19 @@ The squash commit title decides the next version:
    pull request is opened by `gbgabiola-release[bot]` and runs the required
    checks like any other pull request. Pull requests opened with the default
    workflow token wouldn't trigger them.
-3. Review the release pull request and merge it with **Squash and merge**.
+3. Check the proposed version, then merge the release pull request with
+   **Squash and merge** soon after the last `feat`, `fix`, or `perf` change.
+   Every merge to `main` is already live, so the release only versions what
+   production serves; published tags can't be changed.
 4. release-please tags the merge commit `vX.Y.Z` and publishes a GitHub
-   release with the same notes. Vercel deploys the merge like any other.
+   release with the same notes. Vercel deploys the release commit like any
+   other merge.
 
 The App's credentials are the `RELEASE_APP_CLIENT_ID` and
-`RELEASE_APP_PRIVATE_KEY` repository secrets. The private key belongs to this
-repository's installation only; rotate it in the App settings and replace the
-secret if it leaks.
+`RELEASE_APP_PRIVATE_KEY` repository secrets. A private key belongs to the App,
+not to one repository: any of its keys can create tokens for every repository
+the App is installed on. Keep it only in these secrets, and if it leaks, delete
+it in the App settings and replace the secret with a new key.
 
 Don't edit versions, `CHANGELOG.md`, the manifest, or tags by hand. For a
 deliberate version jump, set `release-as` in `release-please-config.json` for
