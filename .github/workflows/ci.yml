@@ -1,39 +1,32 @@
-name: Checks
+name: CI
 
-# Pushes to main are verified by the Release workflow, which calls this one.
 on:
   pull_request:
-  workflow_call:
-    inputs:
-      ref:
-        description: Commit to verify
-        required: false
-        type: string
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
-concurrency:
-  group: checks-${{ github.event.pull_request.number || inputs.ref || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  verify:
+  validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm test
+      - run: npm run check
 
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

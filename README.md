@@ -1,62 +1,61 @@
 # Fundamental Baptist Church · San Isidro
 
+[![CI](https://github.com/gbgabiola/fbcsi/actions/workflows/ci.yml/badge.svg)](https://github.com/gbgabiola/fbcsi/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/gbgabiola/fbcsi?color=552146)](https://github.com/gbgabiola/fbcsi/releases/latest)
 [![Repo Views](https://hits.sh/github.com/gbgabiola/fbcsi.svg?label=Repo%20Views&color=552146&labelColor=32142e)](https://hits.sh/github.com/gbgabiola/fbcsi/)
 
-Church website built with Next.js, TypeScript and Neon. Hosted on [Vercel](https://fbcsi.vercel.app/) with email-code access for one administrator.
+Website of Fundamental Baptist Church in San Isidro, with service times,
+directions, announcements, events, recorded sermons, and a content manager for
+one administrator.
 
-## Development
+[Visit the website](https://fbcsi.vercel.app)
 
-Requires Node.js 24.
+Built with Next.js, React, and TypeScript, with content in Neon Postgres and
+email-code sign-in through Neon Auth and Cloudflare Turnstile. Vercel hosts
+production and pull request previews. Public pages work without any
+configuration, using the built-in church details.
+
+## Quick start
+
+Use the Node.js version in `.nvmrc`.
 
 ```sh
+nvm use
 npm ci
 cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. Public pages work without authentication configuration.
-
-## Configuration
-
-Set the values in `.env.example` in `.env.local` or your hosting environment:
-
-- `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` (at least 32 random characters) and `NEON_ADMIN_USER_ID` for administrator access. Disable public sign-ups and configure SMTP in Neon Auth.
-- `DATABASE_URL` for server-side database access. Apply SQL files in `migrations/` in order.
-- `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` for sign-in protection; both are required in production. Authorize the website hostname in Turnstile.
-- `SITE_URL` for the production HTTPS address.
-
-Manage contact details, welcome content, church information and weekly gatherings at `/admin/settings`; manage announcements at `/admin/announcements`, calendar events at `/admin/events` and recorded messages at `/admin/sermons`. Schedule and expiry times use Philippine time. Download or check private JSON content exports at `/admin/export`.
+Open `http://localhost:3000`. See [Development](docs/development.md) for the
+environment variables and local administrator access.
 
 ## Commands
 
-```sh
-npm run typecheck
-npm run build
-npm test
-npx playwright install chromium
-npm run test:browser
-```
+| Command                | Purpose                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| `npm run dev`          | Start the development server at `http://localhost:3000` |
+| `npm run build`        | Build the production site into `.next/`                 |
+| `npm start`            | Serve the production build                              |
+| `npm run check`        | Type-check, run the unit tests, then build              |
+| `npm run test:browser` | Run the Playwright browser tests                        |
 
-Vercel deploys `main` and provides pull request previews.
+## Documentation
 
-## Releases
+- [Architecture](docs/architecture.md): structure, routes, data, caching, and security
+- [Development](docs/development.md): setup, environment variables, scripts, tests, and configuration files
+- [Managing content](docs/content.md): church settings, announcements, events, sermons, and exports
+- [Deployment](docs/deployment.md): Vercel, Neon, Turnstile, migrations, and search engines
+- [Releasing](docs/releasing.md): pull requests, CI, Semantic Versioning, and release-please
+- [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), and [Security](SECURITY.md)
 
-Versions follow [Semantic Versioning](https://semver.org) and are tagged
-`vX.Y.Z`. Changes reach `main` only through pull requests that pass the `verify`
-and `title` checks. Pull requests are squash-merged, so each title becomes one
-commit on `main` and must follow
-[Conventional Commits](https://www.conventionalcommits.org), for example
-`fix(events): Hide cancelled events after they end`.
+## Workflow
 
-After each merge, [Release Please](https://github.com/googleapis/release-please)
-updates a release pull request with the next version: `fix` and `perf` bump the
-patch version, `feat` the minor version, and a `!` after the type or a
-`BREAKING CHANGE:` footer the major version. Merge that pull request to tag the
-release and publish its notes on GitHub. The release workflow opens it as the
-`gbgabiola-release` GitHub App, so its checks run like any other; the App's
-client ID and private key are stored as the `RELEASE_APP_CLIENT_ID` and
-`RELEASE_APP_PRIVATE_KEY` repository secrets.
+Branch from `main`, open a pull request with a
+[Conventional Commits](https://www.conventionalcommits.org) title, and use
+**Squash and merge** once the checks pass. release-please turns `fix`, `feat`,
+and breaking changes into a release pull request; merging it tags `vX.Y.Z` and
+publishes the release. See [Releasing](docs/releasing.md).
 
 ## License
 
-[MIT](LICENSE) · Copyright (c) 2026 gbgabiola.
+[MIT](LICENSE) · Copyright (c) 2026 Fundamental Baptist Church in San Isidro.
