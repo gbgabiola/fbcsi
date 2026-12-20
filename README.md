@@ -37,7 +37,25 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Vercel deploys `main` and provides pull request previews. Version tags and GitHub Releases are published through Release Please.
+Vercel deploys `main` and provides pull request previews.
+
+## Releases
+
+Versions follow [Semantic Versioning](https://semver.org) and are tagged
+`vX.Y.Z`. Changes reach `main` only through pull requests that pass the `verify`
+and `title` checks. Pull requests are squash-merged, so each title becomes one
+commit on `main` and must follow
+[Conventional Commits](https://www.conventionalcommits.org), for example
+`fix(events): Hide cancelled events after they end`.
+
+After each merge, [Release Please](https://github.com/googleapis/release-please)
+updates a release pull request with the next version: `fix` and `perf` bump the
+patch version, `feat` the minor version, and a `!` after the type or a
+`BREAKING CHANGE:` footer the major version. Merge that pull request to tag the
+release and publish its notes on GitHub. The release workflow opens it as the
+`gbgabiola-release` GitHub App, so its checks run like any other; the App's
+client ID and private key are stored as the `RELEASE_APP_CLIENT_ID` and
+`RELEASE_APP_PRIVATE_KEY` repository secrets.
 
 ## License
 
