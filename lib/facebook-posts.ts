@@ -21,13 +21,23 @@ export const defaultFacebookPosts: FacebookPostLink[] = [
 ];
 
 function validDate(value: string) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(value + "T00:00:00Z").toISOString().slice(0, 10) === value;
+  return (
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    new Date(value + "T00:00:00Z").toISOString().slice(0, 10) === value
+  );
 }
 
 function facebookUrl(value: string) {
   try {
     const url = new URL(value);
-    if (url.protocol !== "https:" || url.username || url.password || !facebookHosts.includes(url.hostname) || url.pathname === "/") return null;
+    if (
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password ||
+      !facebookHosts.includes(url.hostname) ||
+      url.pathname === "/"
+    )
+      return null;
     return url.href;
   } catch {
     return null;
@@ -40,12 +50,28 @@ export function validateFacebookPosts(value: unknown): FacebookPostLink[] {
   }
   return value.map((entry, index) => {
     const row = `Facebook post ${index + 1}`;
-    if (!entry || typeof entry !== "object") throw Object.assign(new Error(`Check ${row}.`), { field: "facebookPostTitle", index });
+    if (!entry || typeof entry !== "object")
+      throw Object.assign(new Error(`Check ${row}.`), {
+        field: "facebookPostTitle",
+        index,
+      });
     const { title, date, url } = entry as Record<string, unknown>;
-    if (typeof title !== "string" || !title.trim() || title.trim().length > 120) throw Object.assign(new Error(`${row}: enter a title of up to 120 characters.`), { field: "facebookPostTitle", index });
-    if (typeof date !== "string" || !validDate(date)) throw Object.assign(new Error(`${row}: choose the date it was posted.`), { field: "facebookPostDate", index });
+    if (typeof title !== "string" || !title.trim() || title.trim().length > 120)
+      throw Object.assign(
+        new Error(`${row}: enter a title of up to 120 characters.`),
+        { field: "facebookPostTitle", index },
+      );
+    if (typeof date !== "string" || !validDate(date))
+      throw Object.assign(new Error(`${row}: choose the date it was posted.`), {
+        field: "facebookPostDate",
+        index,
+      });
     const href = typeof url === "string" ? facebookUrl(url.trim()) : null;
-    if (!href) throw Object.assign(new Error(`${row}: paste the post’s https://www.facebook.com/… link.`), { field: "facebookPostUrl", index });
+    if (!href)
+      throw Object.assign(
+        new Error(`${row}: paste the post’s https://www.facebook.com/… link.`),
+        { field: "facebookPostUrl", index },
+      );
     return { title: title.trim(), date, url: href };
   });
 }
@@ -55,11 +81,22 @@ export function facebookPostsFromForm(form: FormData): FacebookPostLink[] {
   const dates = form.getAll("facebookPostDate");
   const urls = form.getAll("facebookPostUrl");
   if (titles.length !== dates.length || titles.length !== urls.length) {
-    throw new Error("The featured Facebook posts are incomplete. Reload the editor and try again.");
+    throw new Error(
+      "The featured Facebook posts are incomplete. Reload the editor and try again.",
+    );
   }
-  return validateFacebookPosts(titles.map((title, index) => ({ title, date: dates[index], url: urls[index] })));
+  return validateFacebookPosts(
+    titles.map((title, index) => ({
+      title,
+      date: dates[index],
+      url: urls[index],
+    })),
+  );
 }
 
 export function facebookPostDateLabel(date: string) {
-  return new Intl.DateTimeFormat("en-PH", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date + "T00:00:00Z"));
+  return new Intl.DateTimeFormat("en-PH", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(date + "T00:00:00Z"));
 }

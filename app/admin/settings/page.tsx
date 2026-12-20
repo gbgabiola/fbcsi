@@ -26,7 +26,13 @@ export default async function AdminPage() {
           Manage your public church information, contact details and weekly
           gatherings.
         </p>
-        {!process.env.DATABASE_URL && process.env.NODE_ENV === "development" && <p role="status">Local preview: showing default church settings. Connect a test database to save changes.</p>}
+        {!process.env.DATABASE_URL &&
+          process.env.NODE_ENV === "development" && (
+            <p role="status">
+              Local preview: showing default church settings. Connect a test
+              database to save changes.
+            </p>
+          )}
         {settings ? (
           <SettingsForm {...settings} />
         ) : (

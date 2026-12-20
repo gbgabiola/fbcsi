@@ -17,7 +17,11 @@ export function FacebookPost({ title, url }: { title: string; url: string }) {
     return () => observer.disconnect();
   }, []);
 
-  const query = new URLSearchParams({ href: url, show_text: "true", width: String(width) });
+  const query = new URLSearchParams({
+    href: url,
+    show_text: "true",
+    width: String(width),
+  });
 
   return (
     <div ref={container} className="facebook-post-frame">

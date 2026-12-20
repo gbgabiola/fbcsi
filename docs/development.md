@@ -44,9 +44,11 @@ Use a separate Neon branch instead.
 | `npm run dev`          | Start the Next.js development server                  |
 | `npm run build`        | Build the production site into `.next/`               |
 | `npm start`            | Serve the production build                            |
+| `npm run check`        | Run formatting, type, and unit checks, then build     |
+| `npm run format`       | Format files with Prettier                            |
+| `npm run format:check` | Check formatting without changing files               |
 | `npm run typecheck`    | Generate route types, then type-check with TypeScript |
 | `npm test`             | Run the Node unit tests in `tests/*.test.mjs`         |
-| `npm run check`        | Type-check, run the unit tests, then build            |
 | `npm run test:browser` | Run the Playwright tests in `tests/browser/`          |
 
 ## Testing
@@ -71,12 +73,22 @@ to `main`; see [Releasing](releasing.md#continuous-integration).
   so the tests never touch real data. Its build goes to `.next-browser/`, and
   traces of failed tests are kept in `test-results/`.
 
+## Formatting
+
+Prettier formats the whole repository with its default settings. Run
+`npm run format` before committing; `npm run check`, CI, and Vercel builds fail
+on unformatted files. `.prettierignore` skips the files that npm and
+release-please write. ESLint isn't set up yet: `eslint-config-next` doesn't
+support TypeScript 7.
+
 ## Configuration files
 
 | File                            | Purpose                                                       |
 | ------------------------------- | ------------------------------------------------------------- |
 | `.nvmrc`                        | Node.js version for local work and CI                         |
 | `.env.example`                  | Environment variables to copy into `.env.local`               |
+| `.prettierrc.json`              | Prettier settings (the defaults)                              |
+| `.prettierignore`               | Files Prettier leaves alone                                   |
 | `next.config.mjs`               | Security headers and the separate browser-test build folder   |
 | `proxy.ts`                      | Private, uncacheable responses for sign-in and administration |
 | `tsconfig.json`                 | Strict TypeScript settings, maintained with Next.js           |

@@ -36,7 +36,7 @@ environment variables and local administrator access.
 | `npm run dev`          | Start the development server at `http://localhost:3000` |
 | `npm run build`        | Build the production site into `.next/`                 |
 | `npm start`            | Serve the production build                              |
-| `npm run check`        | Type-check, run the unit tests, then build              |
+| `npm run check`        | Run formatting, type, and unit checks, then build       |
 | `npm run test:browser` | Run the Playwright browser tests                        |
 
 ## Documentation

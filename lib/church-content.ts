@@ -22,10 +22,15 @@ export function churchContentFromForm(form: FormData): ChurchContentValues {
   for (const [key, label] of churchContentFields) {
     const value = form.get(key);
     if (value !== null && typeof value !== "string")
-      throw Object.assign(new Error(label + " must be plain text."), { field: key });
+      throw Object.assign(new Error(label + " must be plain text."), {
+        field: key,
+      });
     const text = (value || "").trim();
     if (text.length > 5000)
-      throw Object.assign(new Error(label + " must be at most 5,000 characters."), { field: key });
+      throw Object.assign(
+        new Error(label + " must be at most 5,000 characters."),
+        { field: key },
+      );
     result[key] = text;
   }
   return result;
