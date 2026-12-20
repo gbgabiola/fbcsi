@@ -47,7 +47,10 @@ export async function signIn(state: SignInState, formData: FormData): Promise<Si
 
   const { error } = await authentication.requestCode(email, captchaToken);
   if (error && error.code !== "user_not_found") {
-    console.warn("Administrator sign-in code request failed", { code: error.code, status: error.status });
+    console.warn("Administrator sign-in code request failed", {
+      code: error.code,
+      status: "status" in error ? error.status : undefined,
+    });
   }
   return {
     email,
