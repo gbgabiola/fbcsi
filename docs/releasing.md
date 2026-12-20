@@ -18,17 +18,18 @@ request titles; nothing is versioned by hand.
 4. Merge with **Squash and merge**. The pull request title and description
    become the single commit on `main`, and GitHub deletes the branch.
 
-The `Protect main` ruleset enforces this: changes reach `main` only through a
-pull request, squash merging is the only allowed method, history stays linear,
-`validate` and `title` must pass, and force pushes and deletion are blocked.
+The `Protect main` ruleset enforces this on the default branch, with no bypass:
+changes reach `main` only through a pull request, squash merging is the only
+allowed method, history stays linear, the `validate` and `title` checks must
+pass, and force pushes and deletion are blocked. Branches don't need to be up
+to date with `main` before merging.
 
 ## Continuous integration
 
-The **CI** workflow (`ci.yml`) runs on every pull request. It installs
-dependencies with the Node.js version in `.nvmrc`, runs `npm run check`, then
-the Playwright browser tests, and keeps traces of failed browser tests for
-seven days. Its `validate` job is the required check. On `main`, the
-**Release** workflow runs the same job before release-please.
+The **CI** workflow (`ci.yml`) runs on every pull request and push to `main`.
+It installs dependencies with the Node.js version in `.nvmrc`, runs
+`npm run check`, then the Playwright browser tests, and keeps traces of failed
+browser tests for seven days. Its `validate` job is the required check.
 
 ## Versions
 
@@ -43,16 +44,22 @@ The squash commit title decides the next version:
 
 ## Release flow
 
-1. After each merge to `main`, the **Release** workflow validates `main`, then
-   runs release-please. When there are releasable changes, it opens or updates
-   a pull request titled `chore(main): release X.Y.Z`, which bumps
-   `package.json` and `.release-please-manifest.json` and adds the entries to
-   `CHANGELOG.md`.
-2. The workflow acts as the `gbgabiola-release` GitHub App, so the release
-   pull request runs CI like any other pull request.
+1. After each merge to `main`, the **Release** workflow runs release-please.
+   When there are releasable changes, it opens or updates a pull request titled
+   `chore(main): release X.Y.Z`, which bumps `package.json` and
+   `.release-please-manifest.json` and adds the entries to `CHANGELOG.md`.
+2. release-please acts as the **gbgabiola-release** GitHub App, so the release
+   pull request is opened by `gbgabiola-release[bot]` and runs the required
+   checks like any other pull request. Pull requests opened with the default
+   workflow token wouldn't trigger them.
 3. Review the release pull request and merge it with **Squash and merge**.
-4. release-please tags the commit `vX.Y.Z` and publishes a GitHub release
-   with the same notes. Vercel deploys the merge like any other.
+4. release-please tags the merge commit `vX.Y.Z` and publishes a GitHub
+   release with the same notes. Vercel deploys the merge like any other.
+
+The App's credentials are the `RELEASE_APP_CLIENT_ID` and
+`RELEASE_APP_PRIVATE_KEY` repository secrets. The private key belongs to this
+repository's installation only; rotate it in the App settings and replace the
+secret if it leaks.
 
 Don't edit versions, `CHANGELOG.md`, the manifest, or tags by hand. For a
 deliberate version jump, set `release-as` in `release-please-config.json` for
@@ -62,14 +69,10 @@ one release and remove it afterwards.
 
 | File                            | Role                                                                       |
 | ------------------------------- | -------------------------------------------------------------------------- |
-| `.github/workflows/release.yml` | Validates `main` and runs release-please with the release App token        |
+| `.github/workflows/release.yml` | Runs release-please with the release App token                             |
 | `release-please-config.json`    | Release type `node`, tags without a component, and the history start point |
 | `.release-please-manifest.json` | The last released version; release-please reads and updates it             |
 | `CHANGELOG.md`                  | Release notes; entries up to 1.8.1 come from the GitHub releases           |
-
-The App needs read and write access to contents, issues, and pull requests on
-this repository. Its client ID and private key are stored as the
-`RELEASE_APP_CLIENT_ID` and `RELEASE_APP_PRIVATE_KEY` repository secrets.
 
 ## Dependencies
 

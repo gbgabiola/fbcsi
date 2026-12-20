@@ -51,8 +51,8 @@ Use a separate Neon branch instead.
 
 ## Testing
 
-CI runs `npm run check` and the browser tests on every pull request; see
-[Releasing](releasing.md#continuous-integration).
+CI runs `npm run check` and the browser tests on every pull request and push
+to `main`; see [Releasing](releasing.md#continuous-integration).
 
 - **Unit tests** (`tests/*.test.mjs`) use Node's built-in test runner and
   import the `lib/` modules directly. They cover validation, scheduling,

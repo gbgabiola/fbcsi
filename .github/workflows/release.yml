@@ -1,23 +1,26 @@
 name: Release
+
 on:
   push:
     branches: [main]
-  workflow_dispatch:
-permissions:
-  contents: read
+
 concurrency:
   group: release-main
   cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
-  validate:
-    uses: ./.github/workflows/ci.yml
-  prepare:
-    needs: validate
+  release-please:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+
     steps:
-      # An App token, unlike GITHUB_TOKEN, lets the release pull request run the usual CI checks.
-      - name: Create the release App token
+      # Pull requests opened with GITHUB_TOKEN don't trigger workflows. An App
+      # token lets the release pull request run the checks the main ruleset
+      # requires.
+      - name: Create a release App token
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
@@ -27,6 +30,9 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-issues: write
-      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+
+      - name: Open or update the release pull request
+        # v5.0.4
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc
         with:
           token: ${{ steps.app-token.outputs.token }}
