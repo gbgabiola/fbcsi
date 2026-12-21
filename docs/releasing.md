@@ -84,3 +84,7 @@ one release and remove it afterwards.
 Dependabot opens one grouped pull request a month for npm and one for GitHub
 Actions, with minor and patch updates only. Major updates are done by hand in
 their own pull requests. Third-party actions are pinned to a full commit SHA.
+
+Dependabot security updates are also on. When a security advisory affects a
+dependency, Dependabot opens a pull request for it right away instead of waiting
+for the monthly update. Merge it once its checks pass.
