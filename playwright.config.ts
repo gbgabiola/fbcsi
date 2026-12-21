@@ -5,6 +5,9 @@ export default defineConfig({
   workers: 1,
   retries: process.env.CI ? 1 : 0,
   reporter: "list",
+  // The dev server compiles each route on its first visit, which can outlast
+  // the default 5-second assertion timeout.
+  expect: { timeout: 15000 },
   use: {
     baseURL: "http://127.0.0.1:3014",
     trace: "retain-on-failure",
